@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型价格：用多少扣多少，1 元 = 10 点。常见用法大概多少钱、怎么选模型，以及完整价格表。">
+<title>zmindai 模型价格</title>
+<script>
+  // Where the visitor came from (19.103), kept like the website does: a
+  // link's ?from= tag, or the site that sent them; sent when they register.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), key = "visit_source", now = Date.now();
+      var from = (p.get("from") || p.get("utm_source") || "").trim().slice(0, 64), ref = "", old = null;
+      try { old = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (old && now - (old.at || 0) > 30 * 864e5) old = null;
+      try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host && r.host !== location.host) ref = r.host.slice(0, 80); } catch (e) {}
+      var landing = location.pathname.slice(0, 120);
+      if (from) localStorage.setItem(key, JSON.stringify({ from: from, ref: ref, landing: landing, at: now }));
+      else if (ref && !old) localStorage.setItem(key, JSON.stringify({ from: "", ref: ref, landing: landing, at: now }));
+    } catch (e) {}
+  })();
+</script>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Layout: one centred column. Beginners first (what things cost, which
+     model to pick, the words explained), the full tables and rules after.
+     System fonts only: web fonts from abroad load slowly in China. */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --warn: #8a5a00;
+    --warn-soft: #fbf1dc;
+    --old: #6b6f76;
+    --old-soft: hsl(43 12% 92%);
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --warn: #f0c36b; --warn-soft: #2e2512; --old: #a3a8ae; --old-soft: hsl(170 12% 13%);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --warn: #f0c36b; --warn-soft: #2e2512; --old: #a3a8ae; --old-soft: hsl(170 12% 13%);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  [hidden] { display: none !important; }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fact {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); font-size: 13px; max-width: 100%;
+  }
+  .fact b { font-weight: 600; }
+  .fact code { font-family: var(--font-mono); font-size: 12.5px; word-break: break-all; }
+  .copy {
+    border: 0; background: var(--accent-soft); color: var(--accent);
+    font: inherit; font-size: 12px; font-weight: 600; padding: 2px 10px;
+    border-radius: 999px; cursor: pointer;
+  }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a {
+    font-size: 13.5px; padding: 6px 14px; border-radius: 999px; text-decoration: none;
+    color: var(--accent); background: var(--accent-soft);
+  }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  }
+  .note { font-size: 13px; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 6px;
+    background: var(--warn-soft); color: var(--warn); white-space: nowrap;
+  }
+  .tier {
+    display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); white-space: nowrap; font-weight: 600;
+  }
+  .rec { background: var(--accent); color: var(--surface); }
+  .old { background: var(--old-soft); color: var(--old); font-weight: 400; }
+
+  /* Scenario table: rows are uses, columns are three model levels. */
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  th .model-name { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 12px; }
+  td.scene b { display: block; font-weight: 600; }
+  td.scene span { font-size: 12.5px; color: var(--muted); }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .money small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+
+  /* "Pick by use" cards */
+  .uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .use { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .use h3 { margin: 0; font-size: 15.5px; }
+  .use .pick { font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; color: var(--accent); word-break: break-all; }
+  .use p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .use .cost { font-size: 13.5px; color: var(--fg); }
+
+  /* Words explained */
+  .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .word { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .word h3 { margin: 0; font-size: 15px; }
+  .word p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .tips { margin: 0; padding: 14px 16px 14px 34px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+  /* Full price table */
+  .bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding-block: 10px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  #q {
+    flex: 1 1 220px; min-width: 0;
+    font: inherit; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+  .copy:focus-visible, .chip:focus-visible, #q:focus-visible, .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h3.group { margin: 6px 0 0; font-size: 17px; }
+  h3.group small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  td.model .id { font-family: var(--font-mono); font-size: 13.5px; white-space: nowrap; }
+  td.model .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  tr.is-old td.model .id { color: var(--muted); }
+  .unit { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13.5px; }
+  .unit .pts { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+  .empty { padding: 18px; color: var(--muted); text-align: center; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .rule { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .rule h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+  .rule p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  footer { font-size: 12.5px; color: var(--muted); }
+
+  /* 19.90: the cheapest everyday model */
+  .luna { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .luna h3 { margin: 0 0 6px; font-size: 15px; }
+  .luna-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .luna-stat { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); min-width: 0; }
+  .luna-stat b { display: block; font-size: 20px; line-height: 1.3; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .luna-stat span { font-size: 12.5px; color: var(--muted); }
+  .luna-can { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 20px; font-size: 14px; }
+  .vs-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .vs-form label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 140px; min-width: 0; font-size: 12.5px; color: var(--muted); }
+  .vs-form input { font: inherit; font-size: 15px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; }
+  .vs-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .vs-result { margin: 8px 0 0; font-size: 14px; min-height: 1.6em; }
+  .luna p.note { margin: 0; }
+
+  /* Agent money-saving guide */
+  .callout { padding: 14px 16px; font-size: 14px; border-left: 4px solid var(--accent); }
+  .callout p { margin: 0; }
+  .callout p + p { margin-top: 8px; }
+  .save { color: var(--accent); font-weight: 600; }
+  code.inline { font-family: var(--font-mono); font-size: 12.5px; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+  td .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; font-family: var(--font-body); }
+
+  /* Phones: every table row becomes a small card with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td.scene { margin-bottom: 4px; }
+    table.stack .money small { display: inline; margin-left: 6px; }
+    table.stack .unit .pts { display: inline; margin-left: 6px; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.unit { white-space: normal; }
+    table.stack td.long { display: block; }
+    table.stack td.long::before { display: block; margin-bottom: 2px; }
+    table.stack td.long > span { display: block; text-align: left; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .copy { transition: background-color .15s ease, color .15s ease; }
+  }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+  th .th-unit { display: block; font-weight: 400; font-size: 11px; opacity: .7; margin-top: 2px; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html" aria-current="page">价格表</a>
+      <a href="/why.html">为什么选我们</a>
+      <a href="/download.html">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>模型价格</h1>
+    <p class="lede">用多少扣多少，不强制月费；经常用的话买<b>点卡</b>，最多多送 22% 点数（推荐的标准点卡多送 20%，相当于下面的价格打 8.3 折）。网站里的余额叫“点数”，<b>1 元 = 10 点</b>。不懂 Token 也没关系，先看下面的“大概多少钱”和“怎么选模型”就够了。</p>
+    <div class="facts">
+      <span class="fact"><b>1 元 = 10 点</b></span>
+      <span class="fact">点卡 ¥29.9 起，最多多送 <b>22%</b></span>
+      <span class="fact">API 接入点 <code id="api-base">https://chat.zmindai.com/v1</code>
+        <button class="copy" type="button" id="copy-base">复制</button></span>
+      <span class="fact">更新于 2026-11-24</span>
+    </div>
+    <nav class="toc" aria-label="本页目录">
+      <a href="#cost">大概多少钱</a>
+      <a href="#luna">最便宜的日常模型</a>
+      <a href="#pick">怎么选模型</a>
+      <a href="#words">看懂计费</a>
+      <a href="#save">省钱攻略</a>
+      <a href="#full">完整价格表</a>
+      <a href="#outage">中断与退款</a>
+      <a href="/why.html">为什么选我们 →</a>
+      <a href="/download.html">下载 App →</a>
+    </nav>
+  </header>
+
+  <section id="cost" aria-labelledby="cost-title">
+    <h2 id="cost-title">大概多少钱<small>按常见用法估算（约 1 个汉字 = 1 个 Token），模型“思考”得越多费用越高，难题可能是表中的 2～3 倍。实际以每次回答下方显示的扣费为准。</small></h2>
+    <div class="card table-box"><table class="stack" id="scenes"></table></div>
+  </section>
+
+  <section id="luna" aria-labelledby="luna-title">
+    <h2 id="luna-title">日常聊天最便宜：gpt-6-luna<small>OpenAI 的轻量模型，问答、翻译、总结、改文案都够用；和 claude-haiku-5-5 同价，是这里最便宜的聊天模型。白天晚上一个价，不分高峰时段。</small></h2>
+    <div class="card luna">
+      <div class="luna-stats">
+        <div class="luna-stat"><b id="luna-turn">—</b><span>正常聊一轮</span></div>
+        <div class="luna-stat"><b id="luna-1000">—</b><span>聊 1000 轮</span></div>
+        <div class="luna-stat"><b id="luna-10">—</b><span>充 10 元能聊</span></div>
+        <div class="luna-stat"><b id="luna-card">—</b><span>买标准点卡，每 10 元能聊</span></div>
+      </div>
+      <div>
+        <h3>同一个账号里，它还能</h3>
+        <ul class="luna-can">
+          <li><b>看图</b>：发截图、照片、题目，直接问</li>
+          <li><b>读文件</b>：上传 PDF、Word、Excel，问里面的内容</li>
+          <li><b>知识库</b>：上传自己的资料，回答注明出自哪个文件</li>
+          <li><b>记忆</b>：记住你的称呼和习惯，新对话也记得</li>
+          <li><b>语音</b>：说话输入，回答可以朗读</li>
+          <li><b>难题随时换</b>：一键换 GPT-6.2、Claude、Gemini，同一份余额，不用另开会员</li>
+          <li><b>画图、做 PPT</b>：同一个网站里就能做（画图按画图模型的价格）</li>
+          <li><b>接软件</b>：Cherry Studio 等软件填上 API Key 就能用</li>
+        </ul>
+      </div>
+      <div>
+        <h3>和你在用的 AI 接口比一比</h3>
+        <p class="note">填上它的价格（元 / 百万 Token，在它官网的价格页能查到；分时段收费的，填你常用时段的价格），按上面的“正常聊一轮”算 1000 轮要花多少。</p>
+        <div class="vs-form">
+          <label for="vs-in">输入价（元 / 百万 Token）<input id="vs-in" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例如 2"></label>
+          <label for="vs-out">输出价（元 / 百万 Token）<input id="vs-out" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例如 8"></label>
+        </div>
+        <p class="vs-result" id="vs-result" aria-live="polite"></p>
+      </div>
+      <p class="note">说句实话：Luna 是轻量模型，特别难的推理、写代码、专业长文，换 gpt-6.2-sol 或 claude-sonnet-5-5 效果会好很多。上传文件、用知识库会多带一些内容，费用也会多一点。</p>
+    </div>
+  </section>
+
+  <section id="pick" aria-labelledby="pick-title">
+    <h2 id="pick-title">怎么选模型<small>不确定就先用 gpt-6.2-sol，觉得贵或者问题简单再换便宜的。</small></h2>
+    <div class="uses" id="uses"></div>
+  </section>
+
+  <section id="words" aria-labelledby="words-title">
+    <h2 id="words-title">看懂计费</h2>
+    <div class="words">
+      <div class="card word">
+        <h3>Token 是什么？</h3>
+        <p>AI 计算文字量的单位，可以理解成“字数”。大约 1 个汉字算 1 个 Token，1 个英文单词算 1～2 个（不同模型略有差别）。价格表里的“每百万 Token”，大约就是每一百万字。</p>
+      </div>
+      <div class="card word">
+        <h3>输入和输出</h3>
+        <p><b>输入</b>是每次发给模型的全部内容：你这次说的话 + 前面的聊天记录 + 上传的文件和图片。<b>输出</b>是模型写的回答。输出比输入贵，一般是 5 倍左右。</p>
+      </div>
+      <div class="card word">
+        <h3>为什么有时候扣得多？</h3>
+        <p>同一个对话聊得越久，每次都要把前面的记录一起发过去，输入就越来越多；会“思考”的模型，思考过程也按输出收费（看不到但要计费）；上传长文件、图片，或者要求写很长的回答，也会更贵。</p>
+      </div>
+      <div class="card word">
+        <h3>扣费在哪里看？</h3>
+        <p>回答时下方先显示“预冻结 X 点”（先暂时扣住），答完变成“扣费 Y 点”，多扣的自动退回。每一次的明细在网站“我的 → 用量明细”里。</p>
+      </div>
+    </div>
+    <div class="card">
+      <ol class="tips">
+        <li><b>换话题就点“新对话”</b>：不带旧记录，最省钱的办法。</li>
+        <li><b>简单问题用便宜的模型</b>：翻译、改错字、查个说法，用 gpt-6-luna 几乎不花钱。</li>
+        <li><b>不需要长篇大论就说“简短回答”</b>：输出少，花得少。</li>
+        <li><b>用 Claude Code 等工具写代码选 Sonnet</b>：同样的任务，Opus 大约贵一倍。更多见下面的<a href="#save">省钱攻略</a>。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="save" aria-labelledby="save-title">
+    <h2 id="save-title">省钱攻略<small>同样的事，用对方法能省一半以上。网站已经自动帮你省了一部分；会影响回答效果或扣费的地方，都做成了开关，由你自己决定。下面逐项说明。</small></h2>
+
+    <div class="words">
+      <div class="card word">
+        <h3>① 花费上限，自己设</h3>
+        <p>在“API”页给每个软件或智能体单独建一把 Key，填上“额度”（比如 50 点，相当于 5 元），用完自动停，不会多扣。还能设过期时间和每分钟请求次数。</p>
+      </div>
+      <div class="card word">
+        <h3>② 每一笔都查得到</h3>
+        <p>“我的 → 用量明细”里，每次请求用了哪个模型、多少 Token、扣了多少点、有没有命中缓存，一条一条列着。</p>
+      </div>
+      <div class="card word">
+        <h3>③ 出错不扣点</h3>
+        <p>模型报错、请求被拒绝都不扣点；中途断开只按已经收到的内容扣（用 API 时，服务商还没返回任何内容就断开的，按模型已经读入的提问扣，见<a href="#disconnect">停止回答、断开连接</a>）。余额不够一次请求的预估费用时会直接提示，不会让你欠费。长时间故障的补偿和退款见<a href="#outage">服务中断与退款</a>。</p>
+      </div>
+    </div>
+
+    <h3 class="group">网站自动帮你省的<small>不用设置，也不影响回答</small></h3>
+    <div class="card">
+      <ol class="tips">
+        <li><b>自动缓存</b>：同样的内容第二次发给模型时，Claude Opus / Sonnet 5.5 和 GPT-6.2 只收原价的 <span class="save">5%</span>（其他模型约 10%，Grok 按 xAI 官方缓存价 15%～25%）。智能体、长对话、固定的长提示词都会自动用上。缓存保留 5 分钟，第一次写入是原价的 1.25 倍。</li>
+        <li><b>智能体缓存加固</b>：智能体一步里调用很多工具时，也能接上上一步的缓存，不会整步按全价算。</li>
+        <li><b>长对话摘要</b>：网站聊天超出“最大历史会话数”后，更早的内容会压缩成一小段摘要带上，不用把全部历史都发一遍，AI 也不会忘掉开头。生成摘要的费用由网站承担。</li>
+        <li><b>自动记忆</b>：你提到的身份、偏好会记进备忘录，换新对话也记得，就不用每次重新交代背景。记录的费用由网站承担，可在“我的 → 记忆”关闭。</li>
+      </ol>
+    </div>
+
+    <h3 class="group">可以自己选的设置<small>每一项开了会怎样、关了会怎样，都写在这里</small></h3>
+    <div class="card table-box">
+      <table class="stack">
+        <thead><tr><th>设置</th><th>在哪里</th><th>默认</th><th>效果和代价</th></tr></thead>
+        <tbody>
+          <tr><td class="scene"><b>自动选模型</b></td><td data-label="在哪里"><span>模型选择里的「自动选模型」；每类用哪个模型在聊天设置里改</span></td><td data-label="默认"><span>不开（要自己选）</span></td><td class="long" data-label="效果"><span>每条消息按内容交给合适的模型：写代码 → claude-sonnet-5-5，写作翻译 → gpt-6.2-sol，3 万字以上的长资料 → gemini-4-hydrogen，简单问题 → gpt-6-luna，其他 → gpt-6.2-sol。回复开头写明由哪个模型回答，按那个模型的价格扣费；判断靠规则，不额外收费、不变慢。接着上一条聊（如“继续”“再详细点”）会沿用上一个模型。<b>代价</b>：换模型时，新模型要把前面的聊天记录按全价重新读一遍（缓存是每个模型各自的），所以长对话里尽量少换；判断偶尔不准时，手动选模型即可。</span></td></tr>
+          <tr><td class="scene"><b>思考强度</b><span>自动 / 省钱 / 标准 / 深度</span></td><td data-label="在哪里"><span>电脑：输入框下方的「思考」按钮或设置；手机：输入框左边的 ＋</span></td><td data-label="默认"><span>标准</span></td><td class="long" data-label="效果"><span>会“思考”的模型，思考过程按输出价计费（输出比输入贵 5 倍）。<b>自动</b>（2026-11-22 起可选）：打招呼、40 字以内又不是让它解释、计算、写东西、看图看文件的简单问题用“省钱”，其他用“标准”，适合不想每次手动切换的人；<b>省钱</b>：思考少，难题的费用能少 30%～60%，但难题可能答得浅；<b>深度</b>：思考多，难题更准，也更贵。对 GPT、Gemini、Claude 生效（Grok 不能调；Claude 由 2026-11-20 起支持）。网站不限制回复长度（2026-11-20 起），模型想多长写多长，按实际用量扣费；万一还遇到“思考太久没写出回答”，改成省钱再发一次即可。</span></td></tr>
+          <tr><td class="scene"><b>节省模式</b></td><td data-label="在哪里"><span>聊天设置</span></td><td data-label="默认"><span>开</span></td><td class="long" data-label="效果"><span>发给 AI 的聊天记录里，最近 2 轮以外的长回答只保留开头约 800 字；用能看图的模型时，最近 2 次提问以外的消息里的图片也不再重复发送（2026-11-22 起；每张图每次约 1000～1500 个输入 Token，你的问题里提到“图、照片、截图、画面”时照常发送）。回答长、图片多的对话每轮能省 30%～50%。<b>代价</b>：AI 看不到很早以前长回答的全文和很早以前的图片，比如你说“改一下前面第 3 段代码”，而那段是 3 轮以前写的，可能对不上，这时关掉就行；想让它再看一张很早的图，问题里说“上面那张图”即可。</span></td></tr>
+          <tr><td class="scene"><b>最大历史会话数</b></td><td data-label="在哪里"><span>聊天设置</span></td><td data-label="默认"><span>8 条</span></td><td class="long" data-label="效果"><span>每次带上最近几条消息。调小更省，调大 AI 记得更多原文。超出的部分有长对话摘要兜底。</span></td></tr>
+          <tr><td class="scene"><b>长对话提醒</b></td><td data-label="在哪里"><span>聊天设置</span></td><td data-label="默认"><span>开</span></td><td class="long" data-label="效果"><span>对话长到每次都要带上很多旧内容时，在输入框上方提醒你开个新对话，可以点“不再提示”。</span></td></tr>
+          <tr><td class="scene"><b>贵模型提醒</b></td><td data-label="在哪里"><span>聊天设置</span></td><td data-label="默认"><span>开</span></td><td class="long" data-label="效果"><span>选到比 GPT-6.2 贵 2 倍以上的模型（Claude Fable、GPT-6.2 Astra 约 4 倍，Claude Opus 约 2 倍）时，在输入框上方提醒一次聊一轮大约多少钱，可以一键换成同一家的日常模型（Claude 换 Sonnet，其他换 GPT-6.2）。只是提醒，不影响使用；点“知道了”这个模型不再提醒，点“不再提示”全部关掉（2026-11-22 起）。</span></td></tr>
+          <tr><td class="scene"><b>停顿后使用 1 小时缓存</b></td><td data-label="在哪里"><span>我的 → 省钱设置</span></td><td data-label="默认"><span>开</span></td><td class="long" data-label="效果"><span>同一段对话或智能体隔了 5～60 分钟又回来时，改用保留 1 小时的缓存（写入价从 1.25 倍变成 2 倍），之后一小时内再停再回来，都按 5% 的缓存价读取。经常“干一会儿、停一会儿”的省得多；只回来一次的话，那一次会多花一点。Claude 模型，网站聊天和 API 都生效。</span></td></tr>
+          <tr><td class="scene"><b>参考聊天记录</b></td><td data-label="在哪里"><span>我的 → 记忆</span></td><td data-label="默认"><span>关</span></td><td class="long" data-label="效果"><span>打开后，提问时会带上你以前其他对话里的相关内容。每条消息多扣一点：检索约 0.03 点，带上的内容按所选模型正常计费。</span></td></tr>
+          <tr><td class="scene"><b>聊天时使用知识库</b></td><td data-label="在哪里"><span>输入框上方的书本图标，或 我的 → 我的知识库</span></td><td data-label="默认"><span>关（上传资料后自动打开）</span></td><td class="long" data-label="效果"><span>每次提问先在你上传的资料里找最相关的几段（最多约 3000 字），连同问题一起发给 AI，回答会注明出自哪个文件。<b>代价</b>：找到资料时这条消息多一段输入，用 Sonnet / gpt-6.2-sol 约多 0.8 点，用 gpt-6-luna 约多 0.04 点；没找到相关资料时不多扣。聊和资料无关的话题时关掉最省。</span></td></tr>
+          <tr><td class="scene"><b>API Key：使用我的知识库</b></td><td data-label="在哪里"><span>API 页 → 编辑 Key</span></td><td data-label="默认"><span>关</span></td><td class="long" data-label="效果"><span>用这把 Key 在 Cherry Studio、Chatbox 等软件里提问时，也带上网站「我的知识库」里的相关资料，资料只需在网站传一次。只对普通聊天生效，带工具的请求（Claude Code 等智能体、开了 MCP 的聊天）不加，也不扣检索费。<b>代价</b>：和网站一样，找到资料时每次约多 0.04～0.8 点；Key 给别人用时，对方也能读到这些资料。</span></td></tr>
+          <tr><td class="scene"><b>PDF 原文件发给 AI</b></td><td data-label="在哪里"><span>上传文件的窗口里</span></td><td data-label="默认"><span>关</span></td><td class="long" data-label="效果"><span>关闭时 PDF 先转成文字再发，便宜；打开后整份 PDF 发给 AI，图表、表格、扫描件、手写都看得到。<b>代价</b>：每页约 1500～3000 Token，是只发文字的 2～3 倍（Sonnet 每页约 0.4～0.8 点），同一对话里后面每次提问都会带上（有缓存时约 1/10 价），刷新页面或断线重连后也会继续带上（PDF 存在服务器上，删除对话时一起删除）；最大 20 MB。只支持 GPT 和 Claude 模型；“自动选模型”遇到 PDF 原文件时默认用 claude-sonnet-5-5（可在设置里改成其他 GPT 或 Claude 模型）。</span></td></tr>
+          <tr><td class="scene"><b>自动记忆</b></td><td data-label="在哪里"><span>我的 → 记忆</span></td><td data-label="默认"><span>开</span></td><td class="long" data-label="效果"><span>不扣你的点数。备忘录会随每次提问一起发给模型，最多约 1500 字，按正常输入计费，几乎可以忽略。</span></td></tr>
+          <tr><td class="scene"><b>时间显示</b><span>跟随设备 / 北京时间</span></td><td data-label="在哪里"><span>设置 → 时间显示</span></td><td data-label="默认"><span>跟随这台设备</span></td><td class="long" data-label="效果"><span>网站上显示的时间（用量明细、API Key 到期、订单、点卡到期、分享）换算成你设备所在时区的时间，在国内和以前一样；人在海外时不用自己换算（2026-11-22 起）。选“北京时间”就按北京时间显示。<b>注意</b>：点卡到期、每天的统计都按北京时间计算，换算只改变显示，不改变到期时刻；鼠标停在时间上能看到对应的北京时间。</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="group">网页聊天</h3>
+    <div class="card">
+      <ol class="tips">
+        <li><b>按难度选模型</b>：翻译、改错字、查个说法用 gpt-6-luna 或 claude-haiku-5-5，几乎不花钱；大多数问题用 gpt-6.2-sol 或 claude-sonnet-5-5；特别难的再用 claude-opus-5-5、gpt-6.2-astra。同一个问题，最贵和最便宜的能差几十倍。</li>
+        <li><b>换话题就开新对话</b>：旧记录每次都要一起发，开新对话最省钱，AI 会通过记忆记得你。</li>
+        <li><b>不需要长篇大论就说“简短回答”</b>：输出比输入贵 5 倍，回答越短越省。</li>
+        <li><b>上传文件只传需要的部分</b>：长文档、图片都按内容量计费，几十页的资料先删掉无关的页。</li>
+      </ol>
+    </div>
+
+    <h3 class="group" id="agent">智能体、写代码<small>Claude Code、Cline、Cursor、Codex、Cherry Studio 智能体等。按一个 20 步的任务估算：开头 5 万 Token，每步新增 2000 Token、输出 500 Token</small></h3>
+    <div class="card table-box">
+      <table class="stack">
+        <thead><tr><th>模型</th><th>适合做什么</th><th>没有缓存</th><th>有缓存（现在）</th></tr></thead>
+        <tbody>
+          <tr><td class="scene"><b>claude-opus-5-5</b><span>强力</span></td><td data-label="适合"><span>特别难的问题、大型重构</span></td><td class="money" data-label="没有缓存"><span>约 ¥72.8</span></td><td class="money" data-label="有缓存"><span>约 ¥11.4</span></td></tr>
+          <tr><td class="scene"><b>claude-sonnet-5-5</b><span>写代码首选</span></td><td data-label="适合"><span>日常写代码、改 bug、大多数智能体任务</span></td><td class="money" data-label="没有缓存"><span>约 ¥36.4</span></td><td class="money" data-label="有缓存"><span class="save">约 ¥5.7</span></td></tr>
+          <tr><td class="scene"><b>gpt-6.2-sol</b><span>主力</span></td><td data-label="适合"><span>和 Sonnet 同价，习惯 GPT 的用它</span></td><td class="money" data-label="没有缓存"><span>约 ¥36.4</span></td><td class="money" data-label="有缓存"><span>约 ¥5.7</span></td></tr>
+          <tr><td class="scene"><b>claude-haiku-5-5 / gpt-6-luna</b><span>经济</span></td><td data-label="适合"><span>简单改动、整理资料、批量小任务</span></td><td class="money" data-label="没有缓存"><span>约 ¥1.8</span></td><td class="money" data-label="有缓存"><span class="save">约 ¥0.4</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <ol class="tips">
+        <li><b>一个任务连续做完</b>：缓存保留 5 分钟（开了“停顿后使用 1 小时缓存”则第二次回来起保留 1 小时）。</li>
+        <li><b>关掉用不到的工具和 MCP 插件</b>：每个工具的说明每一步都要发一遍，只留这次用得上的，开头能少好几万 Token。</li>
+        <li><b>别让它读整个项目</b>：直接告诉它改哪几个文件；用 <code class="inline">.gitignore</code>、<code class="inline">.clineignore</code>、<code class="inline">.cursorignore</code> 排除 node_modules、构建产物和大文件。</li>
+        <li><b>换任务就开新会话</b>：Claude Code 里可以用 <code class="inline">/compact</code> 把前面的内容压缩成摘要。</li>
+        <li><b>不需要时别开“深度思考”</b>：思考过程按输出价计费，简单任务关掉 thinking。</li>
+        <li><b>日常用 Sonnet，卡住的那一步再切 Opus</b>。注意 Haiku 的输入超过 10 万 Token 时按 5 倍计费，长任务用 Sonnet 更划算。</li>
+      </ol>
+    </div>
+    <div class="card table-box">
+      <table class="stack">
+        <thead><tr><th>软件</th><th>地址怎么填（国内直连，不用 VPN；都支持工具调用和自动缓存。API 页的「一键接入向导」有每个软件的分步说明和复制按钮）</th></tr></thead>
+        <tbody>
+          <tr><td class="scene"><b>订阅额度用完不用等（一键接入）</b></td><td data-label="地址"><span>2026-12-04 起，API 页「一键接入向导」的第一项：点「生成 Key」，复制一条命令到终端运行一次，电脑上装了的 Claude Code、Codex、Gemini CLI、Antigravity（反重力）会一起装好。以后订阅额度用完时，在原来的命令后面加 <code class="inline">-coai</code>（<code class="inline">claude-coai</code>、<code class="inline">codex-coai</code>、<code class="inline">gemini-coai</code>、<code class="inline">agy-coai</code>）就用本站的模型；平时照常用原来的命令，还是你自己的订阅，登录和设置都不改。Claude Code 用完额度时输入 /exit，再输入 <code class="inline">claude-coai -c</code> 接着刚才的对话（之前在订阅账号里的“思考过程”本站用不了，会被自动略过，不报错、不计费，聊过的内容和做过的操作都在）。<b>“生成 Key”会新建一把专用 Key</b>（名字叫“一键接入”，不单独限额，用账户余额扣点），在 API 页的 Key 列表里能看到，可以设上限或删除；不想新建就把自己的 Key 粘贴进去。<b>为什么不在额度用完的那一刻自动切过来</b>：那要我们的程序夹在你的客户端和官方订阅之间、经手你的订阅登录凭证，官方条款不允许，还可能让你的订阅账号被封，所以做成手动加 -coai。完整说明见<a href="/quota.html">《订阅额度用完，别干等 5 小时》</a>。</span></td></tr>
+          <tr><td class="scene"><b>Claude Code</b></td><td data-label="地址"><span>一键接入后用 <code class="inline">claude-coai</code>（默认 claude-sonnet-5-5，加 <code class="inline">--model</code> 换）。手动设置：<code class="inline">ANTHROPIC_BASE_URL=https://chat.zmindai.com</code>，Key 填到 <code class="inline">ANTHROPIC_AUTH_TOKEN</code></span></td></tr>
+          <tr><td class="scene"><b>Codex</b></td><td data-label="地址"><span>一键接入后用 <code class="inline">codex-coai</code>（默认 gpt-6.2-sol，加 <code class="inline">-m</code> 换），不用改 config.toml。手动设置：<code class="inline">https://chat.zmindai.com/v1</code></span></td></tr>
+          <tr><td class="scene"><b>Gemini CLI</b></td><td data-label="地址"><span>一键接入后用 <code class="inline">gemini-coai</code>（默认 gemini-4-hydrogen，加 <code class="inline">-m</code> 换；2026-12-04 起支持 Gemini 原生格式，本站所有聊天模型都能用，包括 Claude、GPT）。它用单独的设置文件夹，不动你原来的 Google 登录。Gemini CLI 后台还会自己调用小模型做摘要、纠错、读网页，一键接入把这些调用指到本站的 gemini-3.8-flash，<b>这些后台调用也按实际用量扣点</b>（按 gemini-3.8-flash 的价格）。Google 自带的联网搜索（google_web_search）要用 Google 的搜索服务，在本站用不了，调用时报错、不扣点。手动设置：<code class="inline">GOOGLE_GEMINI_BASE_URL=https://chat.zmindai.com</code>，Key 填到 <code class="inline">GEMINI_API_KEY</code></span></td></tr>
+          <tr><td class="scene"><b>Antigravity（反重力）命令行</b></td><td data-label="地址"><span>一键接入后用 <code class="inline">agy-coai</code>（默认 claude-sonnet-5-5，加 <code class="inline">--model</code> 或进去后用 /model 换）。手动设置：<code class="inline">AGY_LLM_GATEWAY_URL=https://chat.zmindai.com</code>，Key 填到 <code class="inline">AGY_LLM_GATEWAY_API_KEY</code>，再加 <code class="inline">AGY_LLM_GATEWAY_WIRE_PROTOCOL=openai</code>（不加的话 Antigravity 会要求 Claude、GPT 等非 Google 模型<b>不思考</b>，本站照它的要求做）。<code class="inline">--effort</code> 只对 Google 自己的模型有效，本站模型按各自的默认思考强度。在命令行 1.5 版测过，桌面版还没测过。注意：在 Gemini CLI、Antigravity 里用 GPT-6 系列时<b>不思考</b>（OpenAI 规定：这种格式带工具时不能思考），要让 GPT 思考请用 Codex。</span></td></tr>
+          <tr><td class="scene"><b>Cline / Roo Code / Cursor / Cherry Studio 等</b></td><td data-label="地址"><span>选“OpenAI 兼容”填 <code class="inline">https://chat.zmindai.com/v1</code>；选“Anthropic”填 <code class="inline">https://chat.zmindai.com</code></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="group">画图和视频</h3>
+    <div class="card">
+      <ol class="tips">
+        <li><b>先用便宜的模型试</b>：grok-imagine-image 每张约 ¥0.25；gpt-image 系列按内容计费，1024×1024 约 ¥0.67 一张，画面越大越复杂越贵。构图满意了再换贵的出精图。</li>
+        <li><b>视频先短、先低清</b>：视频按秒和清晰度计费。先用 480p、3～5 秒确认效果，再出 720p 或更长的。</li>
+        <li><b>把要求一次说清楚</b>：画面内容、风格、比例写全，少改几次就少扣几次。</li>
+      </ol>
+    </div>
+
+    <h3 class="group" id="kb">知识库、语音、PDF、朗读<small>网站里点一下就能用；接软件的方法见 API 页的「一键接入向导」</small></h3>
+    <div class="card table-box">
+      <table class="stack">
+        <thead><tr><th>功能</th><th>怎么用</th><th>费用</th></tr></thead>
+        <tbody>
+          <tr><td class="scene"><b>语音输入</b></td><td class="long" data-label="怎么用"><span>点麦克风开始说话（电脑在输入框下方；手机在输入框右边，没打字时显示），说完再点一下，文字放进输入框，改好再发送。第一次会问麦克风权限，点“允许”。</span></td><td class="money" data-label="费用"><span>约 0.4 点 / 分钟<small>识别失败不扣点</small></span></td></tr>
+          <tr><td class="scene"><b>朗读</b></td><td class="long" data-label="怎么用"><span>点每条回答下面的「朗读」，再点一次停止。用的是你电脑或手机自带的声音（安卓 App 需 1.0.2 及以上）。</span></td><td class="money" data-label="费用"><span>免费<small>不经过服务器</small></span></td></tr>
+          <tr><td class="scene"><b>语音对话</b></td><td class="long" data-label="怎么用"><span>打开「语音对话」开关（手机：输入框左边的 ＋；电脑：设置）。之后点麦克风说话，说完自动发送，回答出来自动朗读，一来一回像打电话。默认关闭，随时可以关。</span></td><td class="money" data-label="费用"><span>约 0.4 点 / 分钟<small>只算语音识别，加正常聊天费用；朗读免费</small></span></td></tr>
+          <tr><td class="scene"><b>实时语音通话</b></td><td class="long" data-label="怎么用"><span>像打电话一样和 AI 说话：AI 直接听你的声音、用声音回答，边说边听，随时可以打断。电脑点输入框下方的「实时语音通话」，手机点 ＋ →「实时通话」，选标准或高级模型和声音后开始。每次最长 30 分钟，通话中实时显示已扣点数，余额不够会在当前这句说完后自动挂断。</span></td><td class="money" data-label="费用"><span>标准约 2 点/分钟，高级约 6.4 点/分钟<small>按实际用量；聊得越久，每句要带的前文越多，会略贵一些</small></span></td></tr>
+          <tr><td class="scene"><b>Claude 语音通话</b></td><td class="long" data-label="怎么用"><span>用 Claude 回答的语音通话：你说完一句，网站把语音转成文字发给 Claude，Claude 边写边读给你听；它说话时你一开口就会停下。比上面的实时语音慢一两秒。在同一个通话窗口里切到「Claude 语音通话」，选模型（快速 Haiku / 标准 Sonnet / 最强 Opus）和朗读声音：<b>设备自带</b>（手机或电脑自己的声音，免费）或<b>自然人声</b>（OpenAI tts-1，更像真人，按字收费；2027-01-06 OpenAI 停用 tts-1 后自动改用 gpt-realtime-2.1-mini，按实际用量收费，按实测估算中文约 0.7 点/百字，以实际扣点为准）。通话自动保存成一个新对话，回答时思考强度固定为“省钱”（回答更快、更便宜）。每次最长 30 分钟。</span></td><td class="money" data-label="费用"><span>三部分相加：语音转文字约 0.4 点/分钟 + Claude 回答（和打字聊天一样按 Token 扣点）+ 自然人声约 0.19 点/百字（选设备自带则免费）。Sonnet 一般约 1.5～2 点/分钟，Haiku 约 0.5 点/分钟<small>按实际用量；每句都会带上前面说过的话，通话越长后面每句越贵</small></span></td></tr>
+          <tr><td class="scene"><b>拍照、相册</b></td><td class="long" data-label="怎么用"><span>手机点输入框左边的 ＋ →「拍照」或「相册」（电脑点回形针或直接把图片拖进来）。可以只发图片不打字。超过 2048 像素的照片会先缩小再上传：模型本来也只看这么大，识别效果不变，上传更快。</span></td><td class="money" data-label="费用"><span>按所用模型计<small>一张图约几百到一千多 Token</small></span></td></tr>
+          <tr><td class="scene"><b>PDF 原文件</b></td><td class="long" data-label="怎么用"><span>电脑点回形针，在窗口里打开「PDF 原文件发给 AI」再选 PDF；手机在 ＋ 里打开这个开关，再点「文件」。适合图表多、扫描件、手写的 PDF；普通文字 PDF 保持关闭更省。</span></td><td class="money" data-label="费用"><span>每页约 0.4～0.8 点<small>Sonnet 价；便宜模型更少</small></span></td></tr>
+          <tr><td class="scene"><b>我的知识库</b></td><td class="long" data-label="怎么用"><span>电脑点输入框下方的书本图标，手机点 ＋ →「管理我的知识库」（或左侧菜单 → 我的知识库）→「上传资料」，PDF、Word、Excel、PPT、TXT 都行。上传后自动打开，直接提问即可，AI 会注明出自哪个文件。最多 50 份，每份最多 30 万字，只有你自己能用。想在 Cherry Studio 等软件里也用：编辑 API Key 打开「使用我的知识库」。</span></td><td class="money" data-label="费用"><span>约 0.03 点 / 万字<small>提问约多 0.04～0.8 点</small></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <ol class="tips">
+        <li><b>知识库选 text-embedding-3-small</b>：100 页的资料建索引约 0.1 点，几乎不花钱；3-large 更准，约贵 6 倍。</li>
+        <li><b>语音转文字选 gpt-4o-mini-transcribe</b>：每分钟约 0.4 点，是 whisper-1 的一半。2027-02-26 它停用后，网站的语音输入和通话字幕自动改用 gpt-transcribe，每分钟约 0.57 点。</li>
+        <li><b>PDF 原文件发送按页计费</b>：每页大约几千 Token（文字加图片）。纯文字资料复制成文本再发更省；几十页的 PDF 先删掉无关的页。</li>
+        <li><b>长对话里少换模型</b>：缓存是每个模型各自的，换了模型，新模型要把前面的记录按全价重读一遍（3 万字的对话换到 Sonnet 约多 7 点）。几分钟内切回原来的模型，原来的缓存还在。</li>
+        <li><b>同一份资料要反复问</b>：放进「我的知识库」比每次上传整份文件省得多——每次只带最相关的几段。</li>
+        <li><b>想在电脑、手机上像软件一样打开</b>：到 <a href="/download.html">下载 App</a> 页装 Windows 或安卓版，账号和点数与网页通用；iPhone 用 Safari「添加到主屏幕」。</li>
+      </ol>
+    </div>
+
+    <h3 class="group">常用就买点卡</h3>
+    <p class="note">标准点卡 1 元得 12 点，比直接充值多 20%；专业点卡最多多送 22%。以上所有用法，相当于再打 8 折多。</p>
+
+    <p class="note"><b>自己检查省没省：</b>打开“我的 → 用量明细”。连续工作时，从第二步开始“缓存”一栏应该有大量读取，那一步只扣第一步的零头。觉得扣得不对，把用量明细截图发给我们，帮你逐条看。</p>
+  </section>
+
+  <section id="full" aria-labelledby="full-title">
+    <h2 id="full-title">完整价格表<small>“聊一轮”按带着前面聊天记录、回答约 800 字估算；后两列是官方计费方式，单位是人民币每百万 Token（约一百万字）。</small></h2>
+    <div class="bar" role="search">
+      <label for="q" hidden>搜索模型</label>
+      <input id="q" type="search" placeholder="搜索模型，例如 sonnet、grok、image、video" autocomplete="off">
+      <div class="chips" role="group" aria-label="按厂商筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="openai" aria-pressed="false">OpenAI</button>
+        <button class="chip" type="button" data-filter="anthropic" aria-pressed="false">Claude</button>
+        <button class="chip" type="button" data-filter="xai" aria-pressed="false">Grok</button>
+        <button class="chip" type="button" data-filter="google" aria-pressed="false">Gemini</button>
+        <button class="chip" type="button" data-filter="image" aria-pressed="false">画图</button>
+        <button class="chip" type="button" data-filter="video" aria-pressed="false">视频</button>
+      </div>
+    </div>
+    <div id="tables" style="display:flex;flex-direction:column;gap:14px"></div>
+    <h3 class="group">知识库和语音<small>通过 API 接软件使用（Cherry Studio 知识库、语音输入、朗读等），按官方价 × 12.72 换算</small></h3>
+    <div class="card table-box">
+      <table class="stack">
+        <thead><tr><th>模型</th><th>用途</th><th>价格</th></tr></thead>
+        <tbody>
+          <tr><td class="scene"><b>text-embedding-3-small</b><span>推荐</span></td><td data-label="用途"><span>知识库向量（Embedding）</span></td><td class="money" data-label="价格"><span>¥0.25 / 百万 Token<small>100 页文档约 0.1 点</small></span></td></tr>
+          <tr><td class="scene"><b>text-embedding-3-large</b></td><td data-label="用途"><span>知识库向量，更准</span></td><td class="money" data-label="价格"><span>¥1.65 / 百万 Token</span></td></tr>
+          <tr><td class="scene"><b>gpt-4o-mini-transcribe</b><span>推荐</span></td><td data-label="用途"><span>语音转文字</span></td><td class="money" data-label="价格"><span>约 ¥0.04 / 分钟<small>按 Token：输入 ¥15.9、输出 ¥63.6 / 百万</small></span></td></tr>
+          <tr><td class="scene"><b>gpt-4o-transcribe</b></td><td data-label="用途"><span>语音转文字，更准</span></td><td class="money" data-label="价格"><span>约 ¥0.08 / 分钟<small>按 Token：输入 ¥31.8、输出 ¥127.2 / 百万</small></span></td></tr>
+          <tr><td class="scene"><b>gpt-transcribe</b></td><td data-label="用途"><span>语音转文字，新版</span></td><td class="money" data-label="价格"><span>约 ¥0.06 / 分钟</span></td></tr>
+          <tr><td class="scene"><b>whisper-1</b></td><td data-label="用途"><span>语音转文字，可直接出字幕</span></td><td class="money" data-label="价格"><span>¥0.08 / 分钟</span></td></tr>
+          <tr><td class="scene"><b>tts-1</b></td><td data-label="用途"><span>朗读（文字转语音），2027-01-06 停用</span></td><td class="money" data-label="价格"><span>¥0.19 / 千字</span></td></tr>
+          <tr><td class="scene"><b>tts-1-hd</b></td><td data-label="用途"><span>朗读，音质更好，2027-01-06 停用</span></td><td class="money" data-label="价格"><span>¥0.38 / 千字</span></td></tr>
+          <tr><td class="scene"><b>gpt-transcribe</b></td><td data-label="用途"><span>语音转文字（2027-02-26 起接替上面几个）</span></td><td class="money" data-label="价格"><span>约 ¥0.057 / 分钟<small>官方 $0.0045 / 分钟</small></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">OpenAI 已公布下线时间：tts-1、tts-1-hd、gpt-4o-mini-tts 在 2027-01-06 下线，<code>/v1/audio/speech</code> 没有替代模型（OpenAI 的替代是实时语音模型 gpt-realtime-2.1-mini，要走实时语音接口 <code>/v1/realtime</code>）；whisper-1、gpt-4o-transcribe、gpt-4o-mini-transcribe 在 2027-02-26 下线，之后请用 gpt-transcribe。网站自己的语音功能到期会自动换成新模型（见“知识库、语音、PDF、朗读”和下面的说明）；用 API 调旧模型名会提示该换成什么。</p>
+  </section>
+
+  <section aria-labelledby="outage-title" id="outage">
+    <h2 id="outage-title">服务中断与退款<small>模型都由境外服务商提供，偶尔会出故障。出了问题怎么算钱、怎么补偿、怎么退款，都写在这里。</small></h2>
+    <div class="rules">
+      <div class="card rule">
+        <h3>出错的请求不扣点</h3>
+        <p>模型报错、超时、一个字都没回答的请求<b>不扣点</b>，冻结的点数全部退回（例外：模型思考用完了回答的长度上限、没写出文字，见“回答长度和余额”；用 API 时你在服务商返回任何内容之前自己断开，见<a href="#disconnect">停止回答、断开连接</a>）。请求被模型自带的安全检查拦下（例如 Claude 返回 <code>stop_reason: "refusal"</code>，Claude Code 里显示 “safeguards stopped the response”），一个字和工具调用都还没写出时：服务商不收费的<b>不扣点</b>；服务商照样收费的（Claude 的 bio、frontier_llm、reasoning_extraction 三类，或者模型先思考了一阵才被拦），这笔费用按<a href="/terms.html">用户协议</a><b>由你承担</b>，按服务商收取的用量扣点；写出一部分之后才被拦的，按写出的部分扣。另外，被模型安全检查拒绝、以及被本站防破甲检查和内容检查拦下的请求（网页和 API、对话和画图视频都算），24 小时内累计次数到了会自动暂停账号（见用户协议“违规怎么处理”），请不要使用破甲 / 越狱提示词或插件；回答到一半断开，只按已经收到的内容扣；API 不用流式时，回答中途断开会<b>自动重新请求</b>（最多再试 2 次），只按最后完整的那次扣一次。网站给同一个模型配了多条线路时，一条出错会自动换另一条重试（网页、各个 API 接口规则相同：线路繁忙、出故障、线路本身的账号或权限有问题会换；你的请求本身有问题，例如太长、参数不对，换线路也一样失败，就直接告诉你原因；你中途取消就不再换）。所有线路都失败时，API 返回第一条线路的真实错误（例如“过载”），方便客户端自动重试；线路账号的问题会说明“不是你的 API Key 的问题”。</p>
+      </div>
+      <div class="card rule">
+        <h3>Claude 故障时自动换备用线路（可关闭）</h3>
+        <p>网站开通了备用线路时，Claude 官方（Anthropic）出错，网站会自动把你的请求转给 <b>Amazon Bedrock</b> 或 <b>Google Cloud Vertex AI</b> 上运行的<b>同一个 Claude 模型</b>，大多数情况下你感觉不到中断，<b>价格不变</b>。用到联网搜索、网页抓取、代码执行等少数功能的 API 请求，备用线路不支持，会直接提示失败。不想让内容发给这两家云平台，可以在“我的账户 → 备用线路”关闭（默认开启），关闭后官方出故障时会直接提示失败（不扣点）。</p>
+      </div>
+      <div class="card rule">
+        <h3>Claude 出错时可一键换 GPT / Gemini 重答</h3>
+        <p>Claude 因为服务商那边出错没能回答时（<b>这次不扣点</b>），这条消息下面会出现“用 GPT … 重新回答”“用 Gemini … 重新回答”两个按钮，并标出聊一轮大约多少钱。网站会挑和你正在用的 Claude 价位最接近、当前没有故障的型号。<b>点了才会换</b>，按你点的那个模型的价格扣点，只重答这一条；之后的消息仍用你原来选的模型。只在网页对话里有，API 请求出错时照常返回错误。</p>
+      </div>
+      <div class="card rule">
+        <h3>充值的点数不会过期</h3>
+        <p>充值得到的点数<b>没有有效期</b>。某家的模型暂时用不了时，点数可以留着以后用，也可以先换其他公司的模型，不会因为故障损失。</p>
+      </div>
+      <div class="card rule">
+        <h3>长时间中断，点卡顺延</h3>
+        <p>某一家服务商的<b>全部模型</b>（例如 Anthropic 的所有 Claude 模型）连续不可用<b>超过 6 小时</b>，所有生效中的点卡<b>顺延 1 天</b>，之后每满 24 小时再顺延 1 天。点数不变，只是到期日往后推。恢复后由站长统一操作，并在网站公告里说明；不用申请。</p>
+      </div>
+      <div class="card rule">
+        <h3>没用完的充值点数可以退款</h3>
+        <p>剩余的充值点数可以随时申请退款：按 <b>1 元 = 10 点</b>折算，原路退回，扣除支付平台收取的手续费。赠送的点数不退（注册赠送、点卡多送的部分、老余额补贴、兑换码）；计算时按“先用掉赠送的点数”算，对你更有利。点卡也按剩余点数这样退。申请请联系客服，退款后对应的点数会从账户扣除。</p>
+      </div>
+      <div class="card rule" id="genuine">
+        <h3>保证是官方模型，发现掺假全额退款</h3>
+        <p>你手动选了哪个模型，就<b>一定用哪个模型回答</b>，不会偷偷换成便宜的。“我的 → 用量明细”里每条记录都有服务商返回的<b>官方编号</b>和模型名；想自己验证，看<a href="/verify.html">《怎么验证是不是官方模型》</a>（有现成的小程序）。如果发现我们用别的模型冒充，把测试记录发给客服，核实属实后，<b>退还你在本站的全部充值金额，包括已经用掉的部分</b>。不算掺假的两种情况：你选了“自动选模型”（会写明实际用的模型），或者 Claude 出错后你自己点了“用 GPT / Gemini 重新回答”。你的数据存什么、不存什么，见<a href="/data.html">《数据说明》</a>。</p>
+      </div>
+      <div class="card rule">
+        <h3>故障时选模型处会标出来</h3>
+        <p>某个模型最近 10 分钟大部分请求都失败时（网页和所有 API 接口的请求都算，你自己的请求出错不算），选模型的列表里会标“<b>故障中</b>”（失败较多时标“不稳定”），聊天框上方也会提示，并推荐一个同类型、正常的模型，一键就能换。“自动选模型”会自动避开故障中的模型。</p>
+      </div>
+      <div class="card rule">
+        <h3>模型下架或换代</h3>
+        <p>服务商下架某个模型时，网站会提前在价格表和公告里说明，并换成同系列的新模型，按新模型的价格计费。已经充值的点数不受影响，所有模型通用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rules-title">
+    <h2 id="rules-title">详细规则<small>一般用不到，供需要的用户查阅。</small></h2>
+    <div class="rules">
+      <div class="card rule">
+        <h3>超长输入加价</h3>
+        <p>与官方规则一致：GPT-6 系列输入超过 27.2 万 Token 时，输入 ×2、输出 ×1.5；Claude Haiku 5.5 输入超过 10 万 Token 时 ×5；Grok 4.x 输入达到 20 万 Token 时 ×2。整次请求都按加价后的价格计算。</p>
+      </div>
+      <div class="card rule">
+        <h3>思考 Token 按输出计费</h3>
+        <p>推理模型在回答前“思考”用到的 Token，按输出价格计费。所以即使只回复一个词，输出 Token 也可能有几十到几百个。</p>
+      </div>
+      <div class="card rule">
+        <h3>发送前预冻结、结束后多退少补</h3>
+        <p>每次请求前会按预估费用暂时冻结一部分余额，结束后只扣实际费用，其余立即退回。余额低于预估费用时，请求会被拒绝，并提示需要多少点。没有输出内容的回答不扣费（模型思考用完了长度上限的除外，见下一条）。</p>
+      </div>
+      <div class="card rule">
+        <h3>回答长度和余额</h3>
+        <p>网站不限制回复长度，模型想写多长就写多长，按实际用量扣费。只有余额不多时（不够写约 6.4 万 Token），一条回答最长写到余额够付的长度，写到上限会提示“余额只够写到这里”，充值后可以发「继续」。网站上每个账号同时最多 3 个回答在写，写完一个才能再开新的。API 请求同样按余额限制：没设 <code>max_tokens</code>，或设得比余额够付的还大，都会降到余额够付的长度。回答写到一半因网络或上游出错中断时，按已经写出的部分扣费。</p>
+        <p><b>余额不会扣成负数</b>：最多扣到 0，个别情况下实际费用超过了剩下的余额（比如几个请求同时在写），超出的部分由网站承担，不会让你欠费，也不会在下次充值时补扣。</p>
+        <p><b>余额不多时自动少思考</b>：余额只够写约 1.6 万 Token 以内时，网页上会思考的模型（Claude 5、GPT-6、Gemini 3 以上等）这一条自动用「省钱」思考强度，先保证写出回答，回答末尾会注明；充值后恢复你选的强度。API 请求不改你设的思考强度。</p>
+        <p><b>思考用完了长度、没写出文字时按思考用量扣点</b>：会思考的模型如果把回答的长度全用在思考上、一个字都没写出来，思考用掉的 Token 按输出价格扣点，和 OpenAI、Anthropic 官方的计费一致（长度本来就是按余额算的，不会扣成负数），网页上会提示扣了多少。被服务商的安全检查拦下、或者模型自己结束但没写文字的，仍然不扣点。</p>
+        <p><b>子 Key 的额度同样限制回答长度</b>：用设了额度的子 Key 时，一条回答最多写到这把 Key 剩余额度够付的长度，额度用完 Key 自动不可用，不会超出你给它设的额度。</p>
+      </div>
+      <div class="card rule">
+        <h3>联网搜索（API）</h3>
+        <p>通过 API 使用官方的联网搜索工具时（比如 Claude Code 的 WebSearch、OpenAI Responses 的 <code>web_search</code>），官方每次搜索另收 $10 / 1000 次，本站按同样的规则 × 12.72 换算，<b>每次搜索约 1.27 点</b>，搜到的网页内容按输入 Token 另计。网站聊天里的「联网搜索」开关不收这笔费用。</p>
+      </div>
+      <div class="card rule">
+        <h3>附件最多读 5 万字</h3>
+        <p>上传 Word、TXT 等文档时，AI 最多读前 5 万字（模型市场标了“长上下文”的模型不限），超出时会提示读了多少。附件内容会跟着这段对话的每条消息一起发送，越长每条越贵，整份长文档建议放进「我的知识库」，提问时只会取相关段落。PDF 原文件直传不受这个限制。</p>
+      </div>
+      <div class="card rule">
+        <h3>视频按实际花费结算</h3>
+        <p>视频按时长和清晰度计费，时长 1～15 秒，默认 6 秒 720p。生成前按预计费用冻结，生成后按 xAI 实际收费（美元）× 12.72 换算成人民币结算，与其他模型的定价规则一致；表中是每秒的参考价。只有设了按秒价格的视频模型才能使用。视频<b>没交付不扣点</b>；服务商已经开始生成后才出错（超时、保存失败、被审核拦下）的，为避免重复付费<b>不会自动重做</b>，网页上会问你要不要“重新生成”，点了才重做并按价格扣点。</p>
+      </div>
+      <div class="card rule">
+        <h3>点卡</h3>
+        <p>三种点卡（以前叫“月卡”），所有模型通用，买得越多送得越多、有效期越长：入门点卡 ¥29.9 得 330 点（多送 10%）；标准点卡 ¥59.9 得 720 点（多送 20%，推荐）；专业点卡 ¥149 得 1820 点（多送 22%）。每张卡的有效期写在卡上（例如入门 30 天、标准 60 天、专业 90 天），有效期内的消费先算在点卡点数上，到期没用完的点卡点数会清零；直接充值的点数永久有效。点卡只是比直接充值更划算，不代表“能用一个月”：能用多久要看你用多少。<b>点数能用多久取决于用哪个模型、对话多长</b>：以专业点卡 1820 点为例，正常聊天（带约 2000 字前文，回答约 800 字）用 GPT-6.2 或 Claude Sonnet 约能聊 1190 轮，用 Claude Opus 约 590 轮，只用最贵的 Claude Fable 约 290 轮；对话越长、用 Claude Code 写代码（每一步都带上项目里的很多内容），用得越快。以网站“充值”页显示为准。</p>
+      </div>
+      <div class="card rule" id="voice">
+        <h3>语音：都支持什么</h3>
+        <p><b>网站和 App：</b>语音输入（说话转文字）、朗读（免费）、语音对话（说完自动发送、回答自动朗读），以及<b>实时语音通话</b>（ChatGPT 高级语音模式那种：AI 直接听你的声音、用声音回答，可以随时打断）和 <b>Claude 语音通话</b>（Claude 本身不能听和说：网站先把你的话转成文字，Claude 回答后再读出来，同样可以打断）。</p>
+        <p><b>用 API Key 接软件：</b>语音转文字 <code>/v1/audio/transcriptions</code>（如 gpt-4o-mini-transcribe）、文字转语音 <code>/v1/audio/speech</code>（如 tts-1），以及实时语音 <code>wss://chat.zmindai.com/v1/realtime?model=gpt-realtime-2.1-mini</code>（WebSocket，和 OpenAI 的写法一样：服务端软件在 <code>Authorization</code> 里带 Key，网页里用子协议 <code>openai-insecure-api-key.你的Key</code>）。OpenAI 的 WebRTC 接入方式暂不支持，需要实时通话的软件请选 WebSocket。</p>
+        <p><b>实时语音的价格</b>（官方价 × 12.72，单位：元 / 百万 Token）：gpt-realtime-2.1-mini 音频输入 127.2、缓存 3.82、音频输出 254.4，文字输入 7.63、输出 30.5；gpt-realtime-2.1 音频输入 407、缓存 5.09、音频输出 814，文字输入 50.9、输出 305。每段回答按官方返回的用量结算一次，在“我的 → 用量明细”里逐笔可查。</p>
+        <p>本站转发的就是 OpenAI、Anthropic、Google、xAI 的官方接口，回答和官方一样，扣费按官方返回的用量结算。Claude 官方出故障时，会自动改用 Amazon Bedrock 或 Google Cloud Vertex AI 上的同一个 Claude 模型（这两家是 Anthropic 官方合作的云平台），价格不变，可以在“我的账户 → 备用线路”关闭。</p>
+      </div>
+      <div class="card rule">
+        <h3>旧版模型已下架</h3>
+        <p>2026-11-18 起下架了新版本价格相同或更便宜的旧版本：gpt-6.1-sol、gpt-6-sol、gpt-5.6-sol → gpt-6.2-sol；gpt-6-astra → gpt-6.2-astra；gpt-5.6-terra → gpt-6.1-terra；gpt-5.6-luna、gpt-4o-mini → gpt-6-luna；claude-sonnet-5 → claude-sonnet-5-5；claude-opus-5 → claude-opus-5-5；claude-fable-5-1 → claude-fable-5-2；claude-haiku-4-5 → claude-haiku-5-5。用 API 或软件的话把模型名换成箭头后面的新版即可，调用旧名字会提示该换成哪个。</p>
+      </div>
+      <div class="card rule">
+        <h3 id="disconnect">停止回答、断开连接</h3>
+        <p>网页上点“停止”后，模型会立刻停下（以前它会在后台继续思考到写完），只按已经写出来的内容扣费，思考部分不收；还没写出任何字就停止的<b>不扣点</b>。<b>视频除外</b>：视频一旦交给服务商就无法取消（服务商从那时起就收费），点停止或关掉页面后，视频会在后台继续生成，约 1～3 分钟后自动保存到这个对话里，按价格扣点；生成失败的不扣。</p>
+        <p>用 API 时，客户端中途断开，本站也会立刻让模型停下：<b>已经收到部分回答</b>的，只按断开前已经写出的部分扣费，不会按整条回答收费；<b>服务商还没返回任何内容</b>就断开的（例如客户端或别的平台设了等待上限，模型还在读你发的文件、还在思考时就被掐断），服务商照样会对模型已经读入的提问收费，所以本站<b>按读入的提问扣点</b>（按普通输入价估算，回答部分不收）。例如用 Claude Fable 5.2 发一份约 40 万 token 的文件，模型还没开始回答就断开，约扣 407 点（约 ¥40.7）。发出后不到 5 秒就断开的不扣。站长可以在后台把这一项改成“不收费”，以网站当时的设置为准。</p>
+        <p>不用流式的 API 请求，如果模型要想很久才回答（例如先读几十万字的文件再思考），以前 Cloudflare 会在 100 秒没有数据时断开连接，客户端收到 524 错误，模型白读一遍、往往还会被客户端再发一次。现在等了 20 秒还没有结果时，本站会先回 200 状态，之后每 15 秒发一个空格保持连接，直到完整的回答一次性发出（JSON 前面的空格不影响解析）。所以这种情况下出错也会是 200 状态，请看返回内容里的 <code>"error"</code>。想边写边看、尽早知道出错的，请用流式（<code>"stream": true</code>）。</p>
+      </div>
+      <div class="card rule">
+        <h3>冻结的点数一定会退回</h3>
+        <p>网站更新或重启时正在写的回答，冻结的点数会在重启后自动退回（重启前最后一分钟内开始的，重启后约 1 分钟退回）；结算时出错也会退回，不会被扣住。更新时网站会先等正在写的回答写完（最多约 8 秒）再重启。</p>
+        <p>知识库上传资料后，建索引（向量化）失败的，已经扣的点数会自动退回。</p>
+      </div>
+      <div class="card rule">
+        <h3>重新生成会替换旧回答</h3>
+        <p>点“重新生成”后，新回答会替换旧回答。旧回答不再跟着后面的消息一起发给模型，后续每条消息都更省。</p>
+      </div>
+      <div class="card rule">
+        <h3>缓存价（Grok、新模型）</h3>
+        <p>Grok 的缓存读取按 xAI 官方缓存价计算：grok-4.7 / grok-4.6 是输入价的 25%，grok-4.5 是 15%，grok-4.3 是 16%，达到 20 万 Token 时和输入价一起 ×2。以后上新的模型（例如新版 GPT、Gemini、Grok 4.x），在单独核对官方价格之前，先按同系列里折扣最少的缓存价计算，并套用同系列的长上下文加价规则，保证不低于官方价。</p>
+      </div>
+      <div class="card rule">
+        <h3>记忆和摘要不打断缓存</h3>
+        <p>开了记忆、长对话摘要、参考聊天记录或知识库时，这些内容放在你最新的这条消息前面，不再放进系统提示。前面的聊天记录保持不变，可以继续按缓存价读取。</p>
+      </div>
+      <div class="card rule">
+        <h3>邀请返利</h3>
+        <p>好友充值产生的返利，<b>充值满 7 天后</b>才能转成点数或申请提现（这段时间对方可能退款）。如果好友退款，对应的返利会被收回；返利已经转成点数用掉的，从邀请人直接充值的点数里扣回（<b>点卡的点数不用来抵扣</b>），不够的部分记作返利余额欠款，用以后的返利抵扣。同一个邮箱换种写法（例如 Gmail 加点或加“+后缀”）不能重复注册，也不能邀请自己。</p>
+      </div>
+      <div class="card rule">
+        <h3>点卡退款和到期</h3>
+        <p>点卡退款时，退回的点数和这张卡加的天数会一起扣除（续费过的，只扣这一张卡的天数）。点卡<b>到期准时结算</b>：到点就清零没用完的点卡点数，不再等正在写的回答；那条回答已经冻结的点数不算“没用完”，回答写完照常按实际用量扣费。</p>
+      </div>
+      <div class="card rule">
+        <h3>使用规范</h3>
+        <p>禁止用本站发送或生成违法、色情、涉及未成年人、制造武器、恶意软件等内容。每条消息发给模型前会先经过内容安全检查，违规的消息会被拦下且不扣点；违规的账号会被封禁，剩余点数不退。详见<a href="/terms.html">《用户协议》</a>。</p>
+      </div>
+      <div class="card rule">
+        <h3>内容会发到境外 AI 服务商</h3>
+        <p>你发给模型的内容会传到 OpenAI、Anthropic、Google、xAI（美国）处理（Claude 官方出故障时，也可能由 Amazon 或 Google 的云平台处理），注册时需要单独勾选同意。服务商拿不到你的用户名、邮箱和支付信息。详见<a href="/privacy.html">《隐私政策》</a>。</p>
+      </div>
+      <div class="card rule">
+        <h3>敏感信息提醒（可关闭）</h3>
+        <p>网页和 App 发送消息前，会自动检查有没有疑似<b>身份证号、手机号、银行卡号</b>，有的话先弹窗问你“确定发送吗”，可以返回修改或仍然发送。不想被提醒可以在“设置 → 敏感信息提醒”里关闭（默认开启，只对当前设备有效）。用 API Key 调用时不检查。</p>
+      </div>
+      <div class="card rule">
+        <h3>提醒邮件（可关闭）</h3>
+        <p>只发给<b>充值过</b>的账号，发到注册邮箱，不发广告：① 余额从 10 点以上降到 <b>10 点（约 ¥1）以下</b>时提醒一次，下次充值后再降下来才会再提醒；② 点卡<b>到期前 3 天</b>提醒一次，写明还有多少点没用完（到期收回）。只在北京时间 9:00～21:00 发。不想收可以在“我的账户 → 提醒邮件”里分别关掉，或点邮件底部的退订链接。验证码、找回密码邮件不受影响。</p>
+      </div>
+      <div class="card rule">
+        <h3>用量明细可以导出</h3>
+        <p>“我的账户 → 用量明细”可以把最近 7、30 或 90 天的每次请求导出成表格（CSV，Excel 能直接打开）：时间、模型、来源（网页或哪个 API Key）、Token 数、扣点和约合人民币。可以按 API Key 筛选，方便对账或给自己的客户分摊费用。记录保留 90 天。</p>
+      </div>
+      <div class="card rule">
+        <h3>两步验证（可选）</h3>
+        <p>在“我的账户 → 两步验证”里可以绑定手机验证器（微信小程序“腾讯身份验证器”、Google Authenticator、Microsoft Authenticator 等都行）。打开后登录除了密码还要输入验证器上的 6 位数字，密码泄露也登不进去。绑定时会给 10 个备用码，手机丢了可以用备用码登录（每个只能用一次）。默认不开，自己决定。</p>
+        <p>打开两步验证后，<b>其他设备上之前的登录会失效</b>，需要用密码加验证码重新登录（正在操作的这台不受影响）。验证码连续输错 10 次，两步验证登录会暂停 15 分钟。</p>
+      </div>
+      <div class="card rule">
+        <h3>自助注销账号</h3>
+        <p>在“我的账户”页最下方可以注销账号：要输入密码并手动输入“注销”确认。注销后对话、记忆、知识库、API Key 立即删除，账号不能再登录，<b>剩余点数和邀请返利余额作废</b>，需要退款请在注销前联系客服。充值订单按财务要求保留。</p>
+      </div>
+      <div class="card rule">
+        <h3>注册赠送点数（每个网络每天前 3 个）</h3>
+        <p>同一个网络（同一个 IP 地址）24 小时内<b>前 3 个</b>注册的账号送试用点数；之后注册的账号照常能用，只是不送点数。临时邮箱（mailinator、yopmail、10minutemail 等）不能注册。这是为了防止有人批量注册账号领取赠送点数。</p>
+      </div>
+      <div class="card rule">
+        <h3>API Key 在第一次充值后开通</h3>
+        <p>新注册的账号<b>充值一次后</b>才能用 API Key（主 Key 和子 Key），金额不限，用兑换码也算，充值后立即开通。网页和 App 里聊天不受影响，赠送的点数可以直接在网页上用。本规则上线前注册的账号不受影响。</p>
+      </div>
+      <div class="card rule">
+        <h3>多次违规自动暂停</h3>
+        <p>一个账号 <b>24 小时内有 5 条消息</b>被内容安全检查拦下，会被自动暂停：暂时不能登录，API Key 停用，<b>点数保留</b>。站长核实后，误判的会解除暂停（重新计数），确认违规的按《用户协议》处理。</p>
+      </div>
+      <div class="card rule">
+        <h3>异常使用提醒</h3>
+        <p>同一把 API Key 1 小时内在超过 10 个不同的 IP 上使用，或一个账号 1 小时内用掉超过 300 点，站长会收到提醒，可能会联系你确认 Key 是否泄露。这只是提醒，不会自动扣点或封号。</p>
+      </div>
+      <div class="card rule">
+        <h3>API 画图一次可以出多张（n）</h3>
+        <p>画图接口（/v1/images/generations）的 n 可以填 1～4：生成几张就扣几张的钱。开始前按张数预冻结，余额不够全部张数时直接提示；没生成出来的那张不扣。改图接口每次 1 张。以前 n 会被忽略，只出 1 张。</p>
+      </div>
+      <div class="card rule">
+        <h3>温度等采样参数默认交给模型</h3>
+        <p>网页默认不发送温度（temperature）、top_p、top_k 等参数，由各模型用官方默认值，回答最稳定。需要的话在“设置 → 自定义采样参数”里打开再调整（GPT-5/6、Claude、Gemini 会忽略这些参数，主要对 Grok、DeepSeek 等有效）。不影响扣费。</p>
+      </div>
+      <div class="card rule">
+        <h3>API 会告诉你回答是否被截断</h3>
+        <p>用 /v1/chat/completions 时，回答因为长度上限被截断，finish_reason 会返回 length（被内容过滤是 content_filter），软件可以据此提示或自动续写。以前总是返回 stop。</p>
+      </div>
+      <div class="card rule">
+        <h3>API Key 可以单独限额</h3>
+        <p>在网站的“API”页可以创建多把 Key，每把可以设置额度上限、过期时间、可用模型和 IP 白名单，费用从账户余额扣除。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>价格可能随模型官方调价而调整，以网站后台显示为准。</footer>
+</div>
+
+<script>
+  // Prices: points per 1K tokens as set in the admin page (1 yuan = 10
+  // points, so ¥ per 1M tokens = points × 100). tier: price level shown to
+  // beginners. rec: recommended. old: an older model, with the newer one
+  // that costs the same or less.
+  const TIERS = { eco: "经济", value: "实惠", main: "主力", strong: "强力", top: "顶级" };
+  const CHAT = [
+    { p: "openai", m: "gpt-6-luna", i: 0.01272, o: 0.0636, tier: "eco", rec: "简单问题首选", n: "超过 27.2 万 Token 加价" },
+    { p: "openai", m: "gpt-6.1-terra", i: 0.1272, o: 0.636, tier: "value", n: "超过 27.2 万 Token 加价" },
+    { p: "openai", m: "gpt-6.2-sol", i: 0.2544, o: 1.272, tier: "main", rec: "大多数问题首选", n: "超过 27.2 万 Token 加价" },
+    { p: "openai", m: "gpt-6.2-astra", i: 1.0176, o: 5.088, tier: "top", n: "超过 27.2 万 Token 加价" },
+    { p: "anthropic", m: "claude-haiku-5-5", i: 0.01272, o: 0.0636, tier: "eco", n: "超过 10 万 Token 时 ×5" },
+    { p: "anthropic", m: "claude-sonnet-5-5", i: 0.2544, o: 1.272, tier: "main", rec: "写代码首选", n: "" },
+    { p: "anthropic", m: "claude-opus-5-5", i: 0.5088, o: 2.544, tier: "strong", n: "" },
+    { p: "anthropic", m: "claude-fable-5-2", i: 1.0176, o: 5.088, tier: "top", n: "" },
+    { p: "xai", m: "grok-4.3", i: 0.159, o: 0.318, tier: "value", n: "达到 20 万 Token 时 ×2" },
+    { p: "xai", m: "grok-4.7", i: 0.2544, o: 0.7632, tier: "main", n: "达到 20 万 Token 时 ×2" },
+    // Google Gemini: thinking cannot be turned off and is billed as output.
+    // next: an official price change already announced (the site switches
+    // by itself at midnight Pacific time, 16:00 Beijing time).
+    { p: "google", m: "gemini-3.5-flash-lite", i: 0.03816, o: 0.318, tier: "eco", n: "" },
+    { p: "google", m: "gemini-3.8-flash", i: 0.0954, o: 0.477, tier: "value", n: "", next: { d: "2027-01-01", i: 0.1908, o: 0.954 } },
+    { p: "google", m: "gemini-4-hydrogen", i: 0.1908, o: 0.954, tier: "main", rec: "Gemini 首选", n: "" },
+    { p: "google", m: "gemini-4-neon", i: 0.3816, o: 1.908, tier: "strong", n: "" },
+    { p: "google", m: "gemini-4-carbon", i: 0.2544, o: 1.272, tier: "top", n: "Gemini 最强推理", next: { d: "2026-12-01", i: 0.5088, o: 2.544 } },
+  ];
+  // Apply announced price changes whose day has come; mention the others.
+  (function applyNext() {
+    const now = Date.now();
+    for (const r of CHAT) {
+      if (!r.next) continue;
+      const at = Date.parse(r.next.d + "T16:00:00+08:00");
+      if (now >= at) {
+        r.i = r.next.i;
+        r.o = r.next.o;
+      } else {
+        const [, mo, da] = r.next.d.split("-").map(Number);
+        const note = `${mo} 月 ${da} 日起官方涨价：输入 ¥${(r.next.i * 100).toFixed(2)}、输出 ¥${(r.next.o * 100).toFixed(2)} / 百万`;
+        r.n = r.n ? r.n + "；" + note : note;
+      }
+    }
+  })();
+  const IMAGE = [
+    { m: "gpt-image-2.6-sunburst", kind: "按 Token", each: "约 ¥0.67 / 张", detail: "输入 ¥63.60 · 输出 ¥381.60 / 百万 Token", n: "按 1024×1024 估算，画面越复杂越贵" },
+    { m: "gpt-image-2.6-flare", kind: "按 Token", each: "按实际 Token", detail: "输入 ¥63.60 · 输出 ¥381.60 / 百万 Token", n: "与 sunburst 同价，每张费用随画面大小和复杂度变化" },
+    { m: "gpt-image-2.5-sunburst", kind: "按 Token", each: "约 ¥0.67 / 张", detail: "输入 ¥63.60 · 输出 ¥381.60 / 百万 Token", n: "上一代画图模型，与 2.6 同价；按 1024×1024 估算" },
+    { m: "gpt-image-2.5-flare", kind: "按 Token", each: "按实际 Token", detail: "输入 ¥63.60 · 输出 ¥381.60 / 百万 Token", n: "与 2.5-sunburst 同价，每张费用随画面大小和复杂度变化" },
+    { m: "grok-imagine-image", kind: "按张", each: "¥0.25 / 张", detail: "每张固定价格", n: "" },
+    { m: "grok-imagine-image-2.0", kind: "按张", each: "¥0.51 / 张", detail: "每张固定价格", n: "" },
+  ];
+  // Video: per second by resolution, xAI price in USD x 12.72 (yuan per dollar).
+  const VIDEO = [
+    { m: "grok-imagine-video-1.5-lite", r: "480p", cny: 0.2544 },
+    { m: "grok-imagine-video-1.5-lite", r: "720p", cny: 0.3816 },
+    { m: "grok-imagine-video-1.5-lite", r: "1080p", cny: 1.7808 },
+    { m: "grok-imagine-video", r: "480p", cny: 0.636 },
+    { m: "grok-imagine-video", r: "720p", cny: 0.8904, n: "最高 720p" },
+    { m: "grok-imagine-video-1.5", r: "480p", cny: 1.0176 },
+    { m: "grok-imagine-video-1.5", r: "720p", cny: 1.7808 },
+    { m: "grok-imagine-video-1.5", r: "1080p", cny: 3.18 },
+  ];
+  const GROUPS = [
+    { key: "openai", title: "OpenAI", sub: "GPT 系列" },
+    { key: "anthropic", title: "Claude", sub: "Anthropic" },
+    { key: "xai", title: "Grok", sub: "xAI" },
+    { key: "google", title: "Gemini", sub: "Google · 思考过程按输出计费" },
+  ];
+  // Typical uses, in tokens (about 1 Chinese character per token).
+  const SCENES = [
+    { title: "问一个简单问题", hint: "你发几十字，回答约 300 字", input: 200, output: 400 },
+    { title: "正常聊一轮", hint: "带着前面的聊天记录（约 2000 字），回答约 800 字", input: 2000, output: 800 },
+    { title: "写一篇 2000 字文章", hint: "写清要求，生成约 2500 字", input: 300, output: 2500 },
+    { title: "总结一份 2 万字的资料", hint: "上传或粘贴资料，总结约 1000 字", input: 20000, output: 1000 },
+  ];
+  const ROUND = SCENES[1];
+  const SCENE_MODELS = [
+    { m: "gpt-6-luna", label: "经济" },
+    { m: "gpt-6.2-sol", label: "主力（推荐）" },
+    { m: "claude-opus-5-5", label: "强力" },
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const byId = (m) => CHAT.find((r) => r.m === m);
+  // Cost in yuan of one use: points per 1K tokens, 10 points per yuan.
+  const costYuan = (r, s) => (r.i * s.input + r.o * s.output) / 1000 / 10;
+  function money(yuan) {
+    if (yuan < 0.01) return "不到 1 分钱";
+    return "¥" + (yuan < 10 ? yuan.toFixed(2) : yuan.toFixed(1));
+  }
+  function nice(n) {
+    if (n >= 1000) return Math.round(n / 100) * 100;
+    if (n >= 100) return Math.round(n / 10) * 10;
+    return Math.max(1, Math.floor(n));
+  }
+  // Monthly cards: 12 points per yuan instead of 10.
+  const CARD_BONUS = 1.2;
+  // How many "normal rounds" 10 yuan buys.
+  const roundsFor10 = (r) => nice(10 / costYuan(r, ROUND));
+
+  function renderScenes() {
+    const head = `<thead><tr><th>用法</th>${SCENE_MODELS.map((s) =>
+      `<th>${esc(s.label)}<span class="model-name">${esc(s.m)}</span></th>`).join("")}</tr></thead>`;
+    const rows = SCENES.map((s) => `<tr><td class="scene"><b>${esc(s.title)}</b><span>${esc(s.hint)}</span></td>${SCENE_MODELS.map((sm) =>
+      `<td class="money" data-label="${esc(sm.label)} ${esc(sm.m)}">${money(costYuan(byId(sm.m), s))}</td>`).join("")}</tr>`).join("");
+    const ten = `<tr><td class="scene"><b>充 10 元大约能聊</b><span>按“正常聊一轮”计算</span></td>${SCENE_MODELS.map((sm) =>
+      `<td class="money" data-label="${esc(sm.label)} ${esc(sm.m)}">约 ${roundsFor10(byId(sm.m))} 轮</td>`).join("")}</tr>`;
+    // The recommended (standard) monthly card gives 20% more points.
+    const card = `<tr><td class="scene"><b>买标准点卡，每 10 元大约能聊</b><span>标准点卡多送 20% 点数</span></td>${SCENE_MODELS.map((sm) =>
+      `<td class="money" data-label="${esc(sm.label)} ${esc(sm.m)}">约 ${nice(10 * CARD_BONUS / costYuan(byId(sm.m), ROUND))} 轮</td>`).join("")}</tr>`;
+    document.getElementById("scenes").innerHTML = head + `<tbody>${rows}${ten}${card}</tbody>`;
+  }
+
+  // 19.90: the cheapest everyday model, and a calculator to compare it with
+  // any other AI API the visitor uses (no other service is named here).
+  function renderLuna() {
+    const luna = byId("gpt-6-luna");
+    const turn = costYuan(luna, ROUND);
+    const per1000 = (yuan) => "约 ¥" + (yuan < 100 ? yuan.toFixed(1) : Math.round(yuan));
+    document.getElementById("luna-turn").textContent = "约 ¥" + (turn < 0.01 ? turn.toFixed(3) : turn.toFixed(2));
+    document.getElementById("luna-1000").textContent = per1000(turn * 1000);
+    document.getElementById("luna-10").textContent = `约 ${roundsFor10(luna)} 轮`;
+    document.getElementById("luna-card").textContent = `约 ${nice(10 * CARD_BONUS / turn)} 轮`;
+    const inEl = document.getElementById("vs-in");
+    const outEl = document.getElementById("vs-out");
+    const result = document.getElementById("vs-result");
+    function compare() {
+      const i = parseFloat(inEl.value);
+      const o = parseFloat(outEl.value);
+      if (!(i >= 0) || !(o >= 0) || i + o <= 0) {
+        result.textContent = "";
+        return;
+      }
+      // yuan per 1M tokens → yuan for 1000 normal turns
+      const theirs = (i * ROUND.input + o * ROUND.output) / 1000;
+      const ours = turn * 1000;
+      let text = `同样聊 1000 轮：它${per1000(theirs)}，gpt-6-luna ${per1000(ours)}。`;
+      if (ours < theirs * 0.97) text += `用 gpt-6-luna 省约 ${Math.round((1 - ours / theirs) * 100)}%。`;
+      else if (ours > theirs * 1.03) text += `它便宜约 ${Math.round((1 - theirs / ours) * 100)}%；这里的长处是一个账号能用多家模型和上面这些功能。`;
+      else text += "两边差不多。";
+      result.textContent = text;
+    }
+    inEl.addEventListener("input", compare);
+    outEl.addEventListener("input", compare);
+  }
+
+  function renderUses() {
+    const r = (m) => `10 元约可聊 ${roundsFor10(byId(m))} 轮`;
+    const uses = [
+      { t: "不知道选哪个", pick: "自动选模型", p: "每条消息自动交给合适的模型（写代码用 Claude、写作用 GPT、长资料用 Gemini），回复开头写明是谁回答的，按它的价格扣费。", cost: "判断不收费" },
+      { t: "日常聊天、翻译、简单问答", pick: "gpt-6-luna（最便宜）或 claude-haiku-5-5", p: "一般问题够用；见上面的“最便宜的日常模型”。", cost: r("gpt-6-luna") },
+      { t: "写作、分析资料、学习辅导", pick: "gpt-6.2-sol 或 claude-sonnet-5-5", p: "大多数正经问题用它们，效果和价格都合适。", cost: r("gpt-6.2-sol") },
+      { t: "写代码（包括 Claude Code）", pick: "claude-sonnet-5-5", p: "特别难的问题再换 claude-opus-5-5。", cost: r("claude-sonnet-5-5") },
+      { t: "很难的问题", pick: "claude-opus-5-5", p: "复杂推理、专业长文。还不够再试 gpt-6.2-astra、claude-fable-5-2（更贵）。", cost: r("claude-opus-5-5") },
+      { t: "画图", pick: "grok-imagine-image", p: "也可以试 gpt-image-2.6-sunburst（约 ¥0.67 / 张），效果不同。", cost: `¥0.25 / 张，10 元约 ${nice(10 / 0.2544)} 张` },
+      { t: "生成视频", pick: "grok-imagine-video-1.5-lite", p: "默认 6 秒 720p，时长和清晰度越高越贵。", cost: `6 秒 720p 约 ${money(0.3816 * 6)}` },
+    ];
+    document.getElementById("uses").innerHTML = uses.map((u) => `<div class="card use"><h3>${esc(u.t)}</h3>
+      <div class="pick">${esc(u.pick)}</div><p>${esc(u.p)}</p><div class="cost">${esc(u.cost)}</div></div>`).join("");
+  }
+
+  let filter = "all";
+  let query = "";
+  function unitCell(label, pts) {
+    // Prices are kept in points per 1K tokens (the admin's unit); customers
+    // only see yuan per 1M tokens, which cannot be mistaken for another unit.
+    return `<td class="unit" data-label="${label}"><span>¥${(pts * 100).toFixed(2)}</span></td>`;
+  }
+  function badges(r) {
+    const out = [];
+    if (r.rec) out.push(`<span class="tier rec">推荐 · ${esc(r.rec)}</span>`);
+    out.push(`<span class="tier${r.old ? " old" : ""}">${esc(TIERS[r.tier])}</span>`);
+    if (r.old) out.push(`<span class="tier old">旧版 · ${esc(r.old)}</span>`);
+    if (r.n) out.push(`<span class="tag">${esc(r.n)}</span>`);
+    return out.join("");
+  }
+  function renderTables() {
+    const q = query.trim().toLowerCase();
+    const match = (m) => !q || m.toLowerCase().includes(q);
+    let html = "";
+    for (const g of GROUPS) {
+      if (filter !== "all" && filter !== g.key) continue;
+      const rows = CHAT.filter((r) => r.p === g.key && match(r.m));
+      if (q && rows.length === 0) continue;
+      // Current models first (in price order), older ones after.
+      rows.sort((a, b) => (!!a.old - !!b.old) || (costYuan(a, ROUND) - costYuan(b, ROUND)));
+      html += `<h3 class="group">${esc(g.title)}<small>${esc(g.sub)}</small></h3>
+        <div class="card table-box"><table class="stack"><thead><tr><th>模型</th><th>聊一轮约</th><th>10 元约可聊</th><th>输入（你发的）<small class="th-unit">元 / 百万 Token</small></th><th>输出（模型写的）<small class="th-unit">元 / 百万 Token</small></th></tr></thead><tbody>`;
+      html += rows.length
+        ? rows.map((r) => `<tr class="${r.old ? "is-old" : ""}"><td class="model"><span class="id">${esc(r.m)}</span><div class="badges">${badges(r)}</div></td>
+            <td class="money" data-label="聊一轮约">${money(costYuan(r, ROUND))}</td>
+            <td class="money" data-label="10 元约可聊">${roundsFor10(r)} 轮</td>
+            ${unitCell("输入 · 每百万 Token", r.i)}${unitCell("输出 · 每百万 Token", r.o)}</tr>`).join("")
+        : `<tr><td colspan="5" class="empty">没有匹配的模型</td></tr>`;
+      html += `</tbody></table></div>`;
+    }
+    if (filter === "all" || filter === "image") {
+      const rows = IMAGE.filter((r) => match(r.m) || (q && "image 画图 生图 图片".includes(q)));
+      if (!(q && rows.length === 0)) {
+        html += `<h3 class="group">画图<small>OpenAI · xAI</small></h3>
+          <div class="card table-box"><table class="stack"><thead><tr><th>模型</th><th>每张约</th><th>计费方式</th><th>说明</th></tr></thead><tbody>`;
+        html += rows.map((r) => `<tr><td class="model"><span class="id">${esc(r.m)}</span></td>
+            <td class="money" data-label="每张约">${esc(r.each)}</td>
+            <td class="unit" data-label="${esc(r.kind)}"><span>${esc(r.detail)}</span></td>
+            <td class="note">${esc(r.n)}</td></tr>`).join("");
+        html += `</tbody></table></div>`;
+      }
+    }
+    if (filter === "all" || filter === "video") {
+      const rows = VIDEO.filter((r) => match(r.m) || (q && "video 视频".includes(q)));
+      if (!(q && rows.length === 0)) {
+        html += `<h3 class="group">视频<small>xAI Grok Imagine · 按秒计费</small></h3>
+          <div class="card table-box"><table class="stack"><thead><tr><th>模型</th><th>清晰度</th><th>每秒</th><th>6 秒约</th></tr></thead><tbody>`;
+        html += rows.map((r) => `<tr><td class="model"><span class="id">${esc(r.m)}</span>${r.n ? `<div class="badges"><span class="tag">${esc(r.n)}</span></div>` : ""}</td>
+            <td data-label="清晰度">${esc(r.r)}</td>
+            <td class="unit" data-label="每秒"><span>¥${Number(r.cny.toFixed(4))}</span></td>
+            <td class="money" data-label="6 秒约">${money(r.cny * 6)}</td></tr>`).join("");
+        html += `</tbody></table></div>`;
+      }
+    }
+    document.getElementById("tables").innerHTML =
+      html || `<div class="card"><div class="empty">没有找到“${esc(query)}”，换个关键词试试。</div></div>`;
+  }
+
+  document.getElementById("q").addEventListener("input", (e) => { query = e.target.value; renderTables(); });
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      filter = chip.dataset.filter;
+      document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      renderTables();
+    });
+  });
+  document.getElementById("copy-base").addEventListener("click", async (e) => {
+    const text = document.getElementById("api-base").textContent;
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "已复制";
+    } catch (err) {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById("api-base"));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = "已选中，按 Ctrl+C 复制";
+    }
+    setTimeout(() => { btn.textContent = "复制"; }, 2000);
+  });
+  if (/^https?:$/.test(location.protocol)) {
+    document.getElementById("api-base").textContent = location.origin + "/v1";
+  }
+  renderScenes();
+  renderLuna();
+  renderUses();
+  renderTables();
+</script>
+</body>
+</html>

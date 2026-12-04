@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="为什么选 zmindai：国内直接用、微信充值、不怕封号，一个账号用 GPT、Claude、Gemini、Grok 最新模型，能接软件，没有限额，按用量付费。">
+<title>为什么选 zmindai</title>
+<script>
+  // Where the visitor came from (19.103), kept like the website does: a
+  // link's ?from= tag, or the site that sent them; sent when they register.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), key = "visit_source", now = Date.now();
+      var from = (p.get("from") || p.get("utm_source") || "").trim().slice(0, 64), ref = "", old = null;
+      try { old = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (old && now - (old.at || 0) > 30 * 864e5) old = null;
+      try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host && r.host !== location.host) ref = r.host.slice(0, 80); } catch (e) {}
+      var landing = location.pathname.slice(0, 120);
+      if (from) localStorage.setItem(key, JSON.stringify({ from: from, ref: ref, landing: landing, at: now }));
+      else if (ref && !old) localStorage.setItem(key, JSON.stringify({ from: "", ref: ref, landing: landing, at: now }));
+    } catch (e) {}
+  })();
+</script>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Same look as pricing.html: one centred column, system fonts only (web
+     fonts from abroad load slowly in China). */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --good: hsl(173 78% 25%);
+    --bad: #8a5a00;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+  }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .point { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .point h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .point h3 .no {
+    display: inline-flex; width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .point p { margin: 0; font-size: 14px; color: var(--muted); }
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  td.item { font-weight: 600; white-space: nowrap; }
+  td.them { color: var(--bad); }
+  td.us { color: var(--good); font-weight: 600; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .honest { padding: 14px 16px; font-size: 14px; }
+  .honest b { color: var(--fg); }
+  footer { font-size: 12.5px; color: var(--muted); }
+  /* Phones: table rows become small cards with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.item { margin-bottom: 4px; white-space: normal; }
+  }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html">价格表</a>
+      <a href="/why.html" aria-current="page">为什么选我们</a>
+      <a href="/download.html">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>为什么选 zmindai</h1>
+    <p class="lede">国内直接打开，微信就能充值，不用海外卡，也不怕封号。一个账号用上 GPT、Claude、Gemini、Grok 的最新模型，网页能用，软件也能接，用多少付多少。</p>
+    <div class="actions">
+      <a class="btn" href="/register">免费注册</a>
+      <a class="btn ghost" href="/pricing.html">看价格表</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="points-title">
+    <h2 id="points-title">我们的优势</h2>
+    <div class="points">
+      <div class="card point">
+        <h3><span class="no">1</span>国内直接用</h3>
+        <p>不用梯子，手机、电脑、微信里都能打开。手机浏览器里点「分享 / 添加到主屏幕」，桌面就有个图标，用起来和 App 一样。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">2</span>微信充值</h3>
+        <p>最低 1 元，微信扫码或手机直接付款，几秒到账。不用海外信用卡，也不用找人代充会员。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">3</span>不怕封号</h3>
+        <p>不用自己注册海外账号，也就不会因为地区或付款方式被封，余额一直在。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">4</span>多家最新模型，一个账号</h3>
+        <p>GPT-6.2、Claude（Opus、Sonnet、Fable）、Gemini 4、Grok 都能用，还能画图、生成视频、做 PPT。哪家好用用哪家，不用开好几个会员。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">5</span>能接各种软件</h3>
+        <p>创建一个 API Key，就能接 Cherry Studio、Claude Code、Codex 等软件，或者自己写的程序。官方会员只能在它自家的网页和 App 里用。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">6</span>没有限额，余额不过期</h3>
+        <p>没有会员那种“每 5 小时、每周”的用量上限，用到一半不会被卡住等重置。不强制月费，按用量扣点，直接充值的点数一直有效；经常用的话买点卡，最多多送 22% 点数。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">7</span>官方渠道，可以自己验证</h3>
+        <p>走 OpenAI、Anthropic 官方接口，是真模型，不是拿共享账号转卖，不会用着用着突然失效或变笨。每次扣了多少点、服务商返回的官方编号，在“我的 → 用量明细”里都能查到；还能用<a href="/verify.html">现成的小程序</a>自己验证是不是官方模型，<b>发现掺假全额退款</b>。</p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">8</span>日常聊天几乎不花钱</h3>
+        <p>简单问题用 gpt-6-luna：正常聊 1000 轮约 ¥7.6，白天晚上一个价，看图、读文件、语音都能用；遇到难题一键换 GPT-6.2、Claude，同一份余额。<a href="/pricing.html#luna">自己算一算 →</a></p>
+      </div>
+      <div class="card point">
+        <h3><span class="no">9</span>不存你的 API 内容</h3>
+        <p>用 API Key 调用时，请求和回答的内容转完就丢，不保存；网页对话可以随时删除。我们不卖数据，也不拿你的内容训练模型。每类数据存不存、存多久，<a href="/data.html">写得清清楚楚</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="vs-title">
+    <h2 id="vs-title">和 ChatGPT / Claude 官方会员比</h2>
+    <div class="card table-box">
+      <table class="stack">
+        <thead><tr><th>对比项</th><th>官方会员（ChatGPT Plus / Claude Pro）</th><th>zmindai</th></tr></thead>
+        <tbody>
+          <tr><td class="item">价格</td><td class="them" data-label="官方会员"><span>每月 $20（约 ¥145），国内一般还要加代充和梯子的钱</span></td><td class="us" data-label="zmindai"><span>按用量付费，轻度使用每月几元到几十元；常用的话买点卡，最多多送 22%</span></td></tr>
+          <tr><td class="item">打开方式</td><td class="them" data-label="官方会员"><span>需要梯子</span></td><td class="us" data-label="zmindai"><span>国内直接打开</span></td></tr>
+          <tr><td class="item">付款</td><td class="them" data-label="官方会员"><span>海外信用卡或找人代充</span></td><td class="us" data-label="zmindai"><span>微信，最低 1 元</span></td></tr>
+          <tr><td class="item">封号风险</td><td class="them" data-label="官方会员"><span>国内用户容易被封，会员费可能白花</span></td><td class="us" data-label="zmindai"><span>不用担心</span></td></tr>
+          <tr><td class="item">用量限制</td><td class="them" data-label="官方会员"><span>每 5 小时、每周有上限，用完要等</span></td><td class="us" data-label="zmindai"><span>有余额就能一直用</span></td></tr>
+          <tr><td class="item">能用的模型</td><td class="them" data-label="官方会员"><span>只有自家的模型</span></td><td class="us" data-label="zmindai"><span>GPT、Claude、Gemini、Grok 都有</span></td></tr>
+          <tr><td class="item">接入其他软件</td><td class="them" data-label="官方会员"><span>不能（API 要另外开通、另外付费）</span></td><td class="us" data-label="zmindai"><span>API Key 直接接</span></td></tr>
+          <tr><td class="item">没用完的钱</td><td class="them" data-label="官方会员"><span>按月收费，用不完也不退</span></td><td class="us" data-label="zmindai"><span>直接充值的点数不过期（点卡点数在有效期内用）</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="calc-title">
+    <h2 id="calc-title">算一笔账：每天聊多少以内，比会员便宜？<small>按“正常聊一轮”估算（带着前面约 2000 字的聊天记录，回答约 800 字），会员按每月约 ¥145 算。轮数按推荐的标准点卡算（多送 20% 点数）；直接充值的话轮数少六分之一。</small></h2>
+    <div class="card table-box"><table class="stack" id="calc"></table></div>
+    <div class="card honest">
+      <b>说句实话：</b>如果你每天聊得特别多、只用一家的模型，而且自己能解决梯子和海外付款，官方会员会更划算，因为会员是官方补贴的价格。大多数人每天聊几十轮以内，用我们这里更省钱，也更省心。
+    </div>
+  </section>
+
+  <section aria-labelledby="start-title">
+    <h2 id="start-title">怎么开始</h2>
+    <p class="note">打开 chat.zmindai.com → 点「免费注册」→ 点「充值」用微信充值（1 元 = 10 点）→ 回到首页直接提问；要接软件就点「API」创建 API Key。</p>
+    <div class="actions">
+      <a class="btn" href="/register">免费注册</a>
+      <a class="btn ghost" href="/pricing.html">看价格表</a>
+      <a class="btn ghost" href="/">进入网站</a>
+    </div>
+  </section>
+
+  <footer>价格以价格表和网站后台显示为准。会员价格和限额以 OpenAI、Anthropic 官方公布为准。使用本站需遵守<a href="/terms.html">《用户协议》</a>，个人信息的处理见<a href="/privacy.html">《隐私政策》</a>。</footer>
+</div>
+
+<script>
+  // Prices in points per 1K tokens (same as pricing.html; 1 yuan = 10
+  // points on a top-up, 12 on a monthly card). A "normal turn" is 2,000
+  // input and 800 output tokens.
+  const MODELS = [
+    { m: "gpt-6-luna", label: "GPT-6 Luna（日常问答，最便宜）", i: 0.01272, o: 0.0636 },
+    { m: "gpt-6.1-terra", label: "GPT-6.1 Terra（实惠）", i: 0.1272, o: 0.636 },
+    { m: "gpt-6.2-sol", label: "GPT-6.2 Sol / Claude Sonnet 5.5（主力）", i: 0.2544, o: 1.272 },
+    { m: "claude-opus-5-5", label: "Claude Opus 5.5（强力）", i: 0.5088, o: 2.544 },
+  ];
+  const MEMBER_YUAN = 145;
+  const CARD_BONUS = 1.2;
+  const turnYuan = (r) => (r.i * 2000 + r.o * 800) / 1000 / 10;
+  function nice(n) {
+    if (n >= 1000) return Math.round(n / 100) * 100;
+    if (n >= 100) return Math.round(n / 10) * 10;
+    return Math.max(1, Math.floor(n));
+  }
+  function money(y) {
+    return y < 0.01 ? "不到 1 分钱" : "¥" + y.toFixed(y < 0.1 ? 3 : 2);
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const rows = MODELS.map((r) => {
+    const turn = turnYuan(r);
+    const card = turn / CARD_BONUS;
+    const month = MEMBER_YUAN / card;
+    return `<tr><td class="item">${esc(r.label)}</td>
+      <td class="money" data-label="聊一轮约（标准点卡 / 充值）"><span>${money(card)} / ${money(turn)}</span></td>
+      <td class="money" data-label="¥145 按点卡价能聊"><span>约 ${nice(month)} 轮</span></td>
+      <td class="money" data-label="每天少于这些轮就更便宜"><span>约 ${nice(month / 30)} 轮</span></td></tr>`;
+  }).join("");
+  document.getElementById("calc").innerHTML =
+    `<thead><tr><th>模型</th><th>聊一轮约（标准点卡 / 充值）</th><th>¥145 按点卡价能聊</th><th>每天少于这些轮就更便宜</th></tr></thead><tbody>${rows}</tbody>`;
+</script>
+</body>
+</html>

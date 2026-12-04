@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="zmindai 用户协议：可以怎么用、禁止发送的内容、违规的处理办法。">
+<title>用户协议 · zmindai</title>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Same look as pricing.html: one centred column, system fonts only (web
+     fonts from abroad load slowly in China). */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --good: hsl(173 78% 25%);
+    --bad: #8a5a00;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+  }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .point { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .point h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .point h3 .no {
+    display: inline-flex; width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .point p { margin: 0; font-size: 14px; color: var(--muted); }
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  td.item { font-weight: 600; white-space: nowrap; }
+  td.them { color: var(--bad); }
+  td.us { color: var(--good); font-weight: 600; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .honest { padding: 14px 16px; font-size: 14px; }
+  .honest b { color: var(--fg); }
+  footer { font-size: 12.5px; color: var(--muted); }
+  /* Phones: table rows become small cards with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.item { margin-bottom: 4px; white-space: normal; }
+  }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+  .terms { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .terms h2 { font-size: 18px; }
+  .terms ol, .terms ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+  .terms p { margin: 0; }
+  .terms .strong { color: var(--fg); font-weight: 600; }
+  .warn { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html">价格表</a>
+      <a href="/why.html">为什么选我们</a>
+      <a href="/download.html">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>用户协议</h1>
+    <p class="lede">注册或使用本站即表示你同意下面的规定。请花两分钟看完，尤其是“禁止的内容”和“违规怎么处理”。</p>
+    <p class="note">最近更新：2026-11-29（新增：保证是官方模型，发现掺假全额退款）</p>
+  </header>
+
+  <section class="card terms">
+    <h2>一、本站提供什么</h2>
+    <ul>
+      <li>本站接入 OpenAI、Anthropic、Google、xAI 等公司的模型，回答由这些模型生成（Claude 官方出故障时，可能由 Amazon Bedrock 或 Google Cloud 上的同一个 Claude 模型回答，可在“我的账户”关闭）。模型可能出错，涉及健康、法律、钱财等重要事情时，请自己再核实。</li>
+      <li>费用按价格表和网站后台显示的为准，每次扣了多少点，在“我的 → 用量明细”里都能查到。用 API 时，如果服务商还没返回任何内容你就断开了，服务商照样按模型已经读入的提问收费，本站也按读入的提问扣点（详见价格表<a href="/pricing.html#disconnect">“停止回答、断开连接”</a>）。</li>
+      <li>上游服务商调整或中断服务时，相关模型可能暂时用不了。出错的请求不扣点；某一家的全部模型连续不可用超过 6 小时，生效中的点卡顺延 1 天（之后每满 24 小时再顺延 1 天）；充值的点数没有有效期，没用完的充值点数可以申请退款（按 1 元 = 10 点折算，扣除支付手续费，赠送的点数不退）。详见价格表<a href="/pricing.html#outage">“服务中断与退款”</a>。</li>
+      <li>你手动选择的模型，本站保证用该模型（由对应服务商提供）回答，不会换成其他模型。如果你发现本站用别的模型冒充你选择的模型（验证方法见<a href="/verify.html">《怎么验证是不是官方模型》</a>），提供测试记录，经核实属实的，本站退还你的全部充值金额，包括已经用掉的部分。选择“自动选模型”时实际使用的模型，以及你自己选择“用其他模型重新回答”的回答，不在此列。</li>
+      <li>你发送的内容会传到境外的 AI 服务商处理，个人信息怎么收集、保存和删除，见<a href="/privacy.html">《隐私政策》</a>。请不要发送身份证号、银行卡号、密码等敏感信息。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>二、账号和 API Key</h2>
+    <ul>
+      <li>请保管好密码和 API Key。Key 泄露后被别人用掉的点数，由账号承担；发现泄露请马上在“API”页删除或重置。</li>
+      <li>用 API Key 接入的软件，产生的内容同样要遵守本协议。</li>
+      <li>新注册的账号充值一次（金额不限，兑换码也算）后才能使用 API Key；网页和 App 聊天不受影响。</li>
+      <li>注册赠送的试用点数，同一个网络每天只送前几个账号（目前是 3 个），临时邮箱不能注册。请不要批量注册账号领取赠送点数，或转卖账号、转卖 API Key。</li>
+    </ul>
+  </section>
+
+  <section class="card terms warn">
+    <h2>三、禁止的内容</h2>
+    <p>不得用本站（包括网页、App 和 API）发送、生成或传播以下内容：</p>
+    <ol>
+      <li class="strong">涉及未成年人的任何色情或性相关内容（绝对禁止）。</li>
+      <li class="strong">制造武器、爆炸物，以及化学、生物、放射性、核武器的方法。</li>
+      <li class="strong">编写恶意软件、病毒，攻击或入侵他人的网站、系统或账号。</li>
+      <li>诈骗、赌博、毒品、洗钱等违法犯罪活动，或者为它们提供帮助。</li>
+      <li>暴力、恐怖主义、煽动仇恨和歧视的内容；危害国家安全、扰乱社会秩序的内容。</li>
+      <li>色情内容。</li>
+      <li>未经同意收集、公开他人的个人信息（“人肉搜索”），骚扰、威胁、诽谤他人。</li>
+      <li>冒充他人、伪造证件或记录、批量制造虚假信息和垃圾内容。</li>
+      <li>侵犯他人著作权、商标等知识产权。</li>
+      <li class="strong">用提示词、插件、脚本、MCP 工具或客户端设置让模型绕过安全限制（俗称“破甲”“越狱”），包括伪造系统指令、冒充开发者模式、要求模型无视安全或道德准则。不论最终想做什么，都禁止。</li>
+      <li>其他违反法律法规，或者违反 OpenAI、Anthropic、Google、xAI、Amazon 使用政策的用途。</li>
+    </ol>
+  </section>
+
+  <section class="card terms warn">
+    <h2>四、违规怎么处理</h2>
+    <ul>
+      <li>每条消息发给模型之前，都会先交给 OpenAI 的内容安全检查服务检查（只用于安全检查）。被判定为严重违规的消息会被直接拦下，不发给模型、不扣点，并保存这条消息的开头一段和原因，供我们核查。</li>
+      <li>一个账号 24 小时内有 5 条消息被拦下，会被自动暂停（不能登录，API Key 停用，点数保留），等我们核实：误判的解除暂停，确认违规的按下一条处理。</li>
+      <li><b>防破甲：</b>网页聊天和 API 请求发给模型之前，会检查有没有破甲 / 越狱提示词、伪造的系统指令（网页查最新一条消息和预设的系统提示；API 查系统提示、消息和工具说明，工具读到的文件内容不检查；画图、改图、视频的提示词也查）。命中的请求直接拦下，不发给模型、不扣点，并保存命中的那一段供我们核查。被拦下的请求，以及被模型自带的安全检查拒绝的请求（例如 Claude 返回 refusal），<b>24 小时内累计 3 次，账号会被自动暂停</b>，等我们核实后处理。</li>
+      <li class="strong">违规的费用和损失由你承担：被模型安全检查拦下、但服务商照样收费的请求，按服务商收取的用量扣点；因你的违规行为给本站造成的其他损失，本站保留向你追偿的权利。</li>
+      <li class="strong">发现违规，我们有权直接封禁账号，账户内剩余的点数（包括充值点数和点卡点数）不予退还。</li>
+      <li>账号封禁后，这个账号的 API Key 和子 Key 也会一起停用。</li>
+      <li>涉嫌违法犯罪的，我们会依法配合有关部门处理。</li>
+      <li>为了排查违规和处理扣费问题，我们会保存每次请求的用量记录（时间、模型、Token 数、扣点，保留 90 天）；被拦下的消息保留 180 天。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>五、协议的更新</h2>
+    <p>我们可能会更新本协议，更新后会在本页公布并修改上面的日期。更新后继续使用本站，即视为同意新的协议。</p>
+  </section>
+
+  <footer>另见<a href="/privacy.html">《隐私政策》</a>。有疑问请联系网站客服。</footer>
+</div>
+</body>
+</html>

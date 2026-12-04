@@ -1,0 +1,63 @@
+// The admin sections: in the left sidebar on a computer (AppSidebar), and
+// in this row of tabs above the page on a phone.
+
+.admin-pro {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.1rem;
+  letter-spacing: 0.02em;
+  color: hsl(38 85% 38%);
+  background: hsl(42 90% 55% / 0.16);
+
+  .dark & {
+    color: hsl(42 90% 62%);
+    background: hsl(42 90% 55% / 0.12);
+  }
+}
+
+.admin-tabs {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-tab {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 0.3rem;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    user-select: none;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+    &.active {
+      color: hsl(var(--primary));
+      border-color: hsl(var(--primary) / 0.45);
+      background: hsl(var(--primary) / 0.08);
+      font-weight: 500;
+    }
+  }
+}

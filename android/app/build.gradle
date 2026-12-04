@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from a properties file kept outside git:
+// COAI_SIGNING=/path/to/keystore.properties (or android/keystore.properties)
+// with storeFile, storePassword, keyAlias and keyPassword.
+def signing = new Properties()
+def signingFile = System.getenv('COAI_SIGNING') ? file(System.getenv('COAI_SIGNING')) : rootProject.file('keystore.properties')
+if (signingFile.exists()) {
+    signingFile.withInputStream { signing.load(it) }
+}
+
+android {
+    namespace 'com.zmindai.coai'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.zmindai.coai'
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName '1.0.2'
+        buildConfigField 'String', 'HOME_URL', '"https://chat.zmindai.com/"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (signing['storeFile']) {
+                storeFile file(signing['storeFile'])
+                storePassword signing['storePassword']
+                keyAlias signing['keyAlias']
+                keyPassword signing['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signing['storeFile'] ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="zmindai 数据说明：API 请求不保存内容，网页对话可随时删除，每类数据存多久、谁能看到。">
+<title>数据说明 · zmindai</title>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Same look as pricing.html: one centred column, system fonts only (web
+     fonts from abroad load slowly in China). */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --good: hsl(173 78% 25%);
+    --bad: #8a5a00;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+  }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .point { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .point h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .point h3 .no {
+    display: inline-flex; width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .point p { margin: 0; font-size: 14px; color: var(--muted); }
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  td.item { font-weight: 600; white-space: nowrap; }
+  td.them { color: var(--bad); }
+  td.us { color: var(--good); font-weight: 600; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .honest { padding: 14px 16px; font-size: 14px; }
+  .honest b { color: var(--fg); }
+  footer { font-size: 12.5px; color: var(--muted); }
+  /* Phones: table rows become small cards with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.item { margin-bottom: 4px; white-space: normal; }
+  }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+  .terms { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .terms h2 { font-size: 18px; }
+  .terms ol, .terms ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+  .terms p { margin: 0; }
+  .terms .strong { color: var(--fg); font-weight: 600; }
+  .warn { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+  /* 19.104: code samples on the data and verify pages */
+  pre { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+    overflow-x: auto; font-size: 12.5px; line-height: 1.55; white-space: pre; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  .ok { color: var(--good); font-weight: 600; }
+  .promise { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+  .steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html">价格表</a>
+      <a href="/why.html">为什么选我们</a>
+      <a href="/download.html">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>数据说明：我们存什么、不存什么</h1>
+    <p class="lede">用中转站，最担心的是“会不会偷看、偷卖我的内容”。这页用大白话写清楚每类数据存不存、存多久、谁能看到。说实话：你的内容要经过本站服务器才能转给 AI 服务商，技术上没法证明“完全没看过”。我们能做的是<b>尽量少存、写清楚、让你随时能删</b>。</p>
+    <p class="note">最近更新：2026-11-29。和<a href="/privacy.html">《隐私政策》</a>一致，这页是更直白的版本。</p>
+  </header>
+
+  <section class="card terms promise">
+    <h2>一句话总结</h2>
+    <ul>
+      <li><b>用 API Key 调用：</b>请求和回答的内容<b>不保存</b>，转给服务商、把回答传回给你之后就丢掉；只记时间、模型、Token 数、扣了多少点和服务商返回的编号，用来计费和查账。</li>
+      <li><b>网页聊天：</b>对话保存在服务器上，这样换手机、换电脑也能看到；你可以随时删除单个对话或全部对话，也可以设置“N 天没聊就自动删除”，注销账号时全部删除。</li>
+      <li><b>无痕对话：</b>聊天框旁边点“无痕对话”，这次对话<b>不保存到服务器</b>、不进侧边栏，刷新或离开页面就没了，也不读取、不更新你的记忆。</li>
+      <li><b>我们不卖数据</b>，也不拿你的内容训练模型（本站不训练任何模型）。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>一、每类数据存不存</h2>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>数据</th><th>存不存</th><th>存多久</th><th>谁能看到</th></tr></thead>
+        <tbody>
+          <tr><td class="item">API 请求和回答的内容</td><td data-label="存不存"><span><b>不保存</b></span></td><td data-label="存多久"><span>—</span></td><td data-label="谁能看到"><span>—</span></td></tr>
+          <tr><td class="item">用量记录（时间、模型、Token 数、扣点、服务商编号）</td><td data-label="存不存"><span>保存</span></td><td data-label="存多久"><span>90 天</span></td><td data-label="谁能看到"><span>你自己（用量明细）；管理员处理扣费问题时</span></td></tr>
+          <tr><td class="item">网页对话（聊天记录、上传和生成的文件、图片、视频）</td><td data-label="存不存"><span>保存，用于多设备同步；无痕对话不保存</span></td><td data-label="存多久"><span>直到你删除、到了你设的自动删除天数，或注销账号</span></td><td data-label="谁能看到"><span>你自己；你主动分享的链接</span></td></tr>
+          <tr><td class="item">记忆、知识库</td><td data-label="存不存"><span>只有你开启或上传才保存</span></td><td data-label="存多久"><span>直到你删除，或注销账号</span></td><td data-label="谁能看到"><span>你自己</span></td></tr>
+          <tr><td class="item">被内容安全检查拦下的消息</td><td data-label="存不存"><span>只存开头 300 字和原因</span></td><td data-label="存多久"><span>180 天</span></td><td data-label="谁能看到"><span>管理员（处理违规）</span></td></tr>
+          <tr><td class="item">服务日志（含 IP，不含对话内容）</td><td data-label="存不存"><span>保存</span></td><td data-label="存多久"><span>约 3 周</span></td><td data-label="谁能看到"><span>管理员（排查故障、防盗号）</span></td></tr>
+          <tr><td class="item">注册来源（从哪个推广链接来的）</td><td data-label="存不存"><span>保存</span></td><td data-label="存多久"><span>账号存在期间</span></td><td data-label="谁能看到"><span>管理员（统计推广效果）</span></td></tr>
+          <tr><td class="item">充值订单</td><td data-label="存不存"><span>保存</span></td><td data-label="存多久"><span>按财务和税务要求</span></td><td data-label="谁能看到"><span>你自己；管理员</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">为了防止数据丢失，网站每天自动备份一次，备份最多保留 30 天：你删除的内容，在备份里最多再留 30 天，之后自动清除。后台没有“查看别人对话”的功能。网页对话存在服务器的数据库里，管理服务器的人技术上接触得到，所以重要或敏感的内容，建议用完就删，或者改用 API（内容不落地）。</p>
+  </section>
+
+  <section class="card terms">
+    <h2>二、自动检查会看什么</h2>
+    <ul>
+      <li>为了防止滥用（违法内容、破甲越狱、批量蒸馏），每条请求发给模型之前会<b>在内存里自动过一遍</b>：内容安全检查（由 OpenAI 的审核接口完成）、防破甲检查、蒸馏特征检查。检查完不保存内容。</li>
+      <li>只有被拦下的消息，会保存开头 300 字和原因，用来处理违规和申诉。</li>
+      <li>蒸馏特征检查发现异常时，提醒里只写命中了哪个词和次数，<b>不带你写的内容</b>。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>三、内容会交给谁</h2>
+    <ul>
+      <li>只交给回答你的 AI 服务商（OpenAI、Anthropic、Google、xAI 等，名单见<a href="/privacy.html">《隐私政策》</a>第一节），它们在中国境外。</li>
+      <li>OpenAI 和 Anthropic 的 API 条款都写明默认不用 API 数据训练模型；服务商会为安全审查保存一段时间（各家期限不同，以它们的政策为准）。</li>
+      <li>除了 AI 服务商和支付机构，我们不会出售或向其他人提供你的信息，法律要求或处理违法违规的情况除外。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>四、你可以怎么做</h2>
+    <ul>
+      <li><b>删对话：</b>侧边栏可以随时删除任意一个对话；“我的账户 → 对话数据”可以一键清空全部对话，或者设置“7 / 30 / 90 / 180 / 365 天没聊就自动删除”（置顶的不删）。删除后服务器上的记录和图片一起删掉。</li>
+      <li><b>不想留记录：</b>用无痕对话，或者改用 API（内容不落地）。</li>
+      <li><b>看扣费：</b>“我的 → 用量明细”能看到每次请求的模型、Token 数、扣点和服务商返回的官方编号，也能导出表格。</li>
+      <li><b>验证模型：</b>怀疑我们用别的模型冒充？看<a href="/verify.html">《怎么验证是不是官方模型》</a>，自己测；发现掺假全额退款。</li>
+      <li><b>注销账号：</b>“我的账户”页最下方，注销后对话、记忆、知识库、API Key 立即删除。</li>
+    </ul>
+  </section>
+
+  <footer>有疑问请联系网站客服。</footer>
+</div>
+</body>
+</html>

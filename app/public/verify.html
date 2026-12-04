@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="自己验证中转站是不是官方模型：官方编号、Claude 思考签名测试、Token 数对照；发现掺假全额退款。">
+<title>怎么验证是不是官方模型 · zmindai</title>
+<script>
+  // Where the visitor came from (19.103), kept like the website does: a
+  // link's ?from= tag, or the site that sent them; sent when they register.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), key = "visit_source", now = Date.now();
+      var from = (p.get("from") || p.get("utm_source") || "").trim().slice(0, 64), ref = "", old = null;
+      try { old = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (old && now - (old.at || 0) > 30 * 864e5) old = null;
+      try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host && r.host !== location.host) ref = r.host.slice(0, 80); } catch (e) {}
+      var landing = location.pathname.slice(0, 120);
+      if (from) localStorage.setItem(key, JSON.stringify({ from: from, ref: ref, landing: landing, at: now }));
+      else if (ref && !old) localStorage.setItem(key, JSON.stringify({ from: "", ref: ref, landing: landing, at: now }));
+    } catch (e) {}
+  })();
+</script>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Same look as pricing.html: one centred column, system fonts only (web
+     fonts from abroad load slowly in China). */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --good: hsl(173 78% 25%);
+    --bad: #8a5a00;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+  }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .point { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .point h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .point h3 .no {
+    display: inline-flex; width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .point p { margin: 0; font-size: 14px; color: var(--muted); }
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  td.item { font-weight: 600; white-space: nowrap; }
+  td.them { color: var(--bad); }
+  td.us { color: var(--good); font-weight: 600; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .honest { padding: 14px 16px; font-size: 14px; }
+  .honest b { color: var(--fg); }
+  footer { font-size: 12.5px; color: var(--muted); }
+  /* Phones: table rows become small cards with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.item { margin-bottom: 4px; white-space: normal; }
+  }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+  .terms { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .terms h2 { font-size: 18px; }
+  .terms ol, .terms ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+  .terms p { margin: 0; }
+  .terms .strong { color: var(--fg); font-weight: 600; }
+  .warn { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+  /* 19.104: code samples on the data and verify pages */
+  pre { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+    overflow-x: auto; font-size: 12.5px; line-height: 1.55; white-space: pre; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  .ok { color: var(--good); font-weight: 600; }
+  .promise { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+  .steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html">价格表</a>
+      <a href="/why.html">为什么选我们</a>
+      <a href="/download.html">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>怎么验证是不是官方模型</h1>
+    <p class="lede">很多人担心中转站拿便宜模型冒充贵的，或者“掺水”。不用相信我们的说法，这页教你自己检查，也老实写清楚每个方法能说明什么、不能说明什么。下面的方法对任何中转站都适用。</p>
+    <p class="note">最近更新：2026-11-29。</p>
+  </header>
+
+  <section class="card terms promise" id="refund">
+    <h2>我们的承诺：发现掺假，全额退款</h2>
+    <p>你手动选了哪个模型，就一定用哪个模型回答，不会偷偷换成别的。如果你用这页的方法发现我们用别的模型冒充你选的模型，把测试记录发给客服，核实属实后，<b>退还你在本站的全部充值金额，包括已经用掉的部分</b>。</p>
+    <p class="note">两种情况本来就会用到别的模型，不算掺假：你选了“自动选模型”（界面和用量明细都会写明实际用的模型）；Claude 出错后你自己点了“用 GPT / Gemini 重新回答”。</p>
+  </section>
+
+  <section class="card terms">
+    <h2>方法一：看服务商返回的官方编号（最简单）</h2>
+    <p>每次回答，服务商都会给一个编号，并写明是哪个模型回答的。“我的 → 用量明细”里每条记录都显示这个<b>官方编号</b>，点一下就能复制；服务商写的模型名和你选的不一样时（比如写的是更具体的版本号），会显示在模型名下面。</p>
+    <ul>
+      <li>Claude 的编号以 <code>msg_</code> 开头，OpenAI 以 <code>chatcmpl-</code> 或 <code>resp_</code> 开头。</li>
+      <li>用 API 时，返回结果里的 <code>id</code> 和 <code>model</code> 就是服务商原样返回的，和用量明细里的一致。</li>
+    </ul>
+    <p class="note">编号格式别人也能模仿，所以这只是第一步，再用方法二测一测。</p>
+  </section>
+
+  <section class="card terms">
+    <h2>方法二：Claude 思考签名测试（目前最有用的抽查）</h2>
+    <p>Claude 每次思考，官方都会给这段思考加一个<b>加密签名</b>。下次把对话发回去时，Anthropic 的服务器会检查签名；签名被改过，官方接口一定会拒绝，报错 <code>Invalid `signature` in `thinking` block</code>。冒充的模型没有 Anthropic 的密钥，验证不了签名，所以改过的签名它通常照样接受。</p>
+    <ol class="steps">
+      <li>第一次请求：问 Claude 一道需要推理的题，返回结果里会有 <code>"type": "thinking"</code> 的内容块，带一长串 <code>signature</code>（思考文字默认不显示，是空的，这是正常的）。</li>
+      <li>第二次请求：把第一次的回答原样放回对话里，再追问一句。<span class="ok">应该正常回答。</span></li>
+      <li>第三次请求：同样的对话，但把 <code>signature</code> 改掉一个字符。<span class="ok">官方接口应该拒绝</span>，报上面那个错。如果还是正常回答，要么不是官方接口，要么中转站没有把思考块原样转给官方。</li>
+    </ol>
+    <p>我们写好了自动做这三步的小程序，只用 Python 自带的库，不用装任何东西。下载 <a href="/verify_claude.py" download>verify_claude.py</a>，在命令行运行：</p>
+    <pre><code>python3 verify_claude.py <span class="site">https://chat.zmindai.com</span> 你的API-Key claude-sonnet-5-5</code></pre>
+    <p class="note">会发 3 次请求，按正常价格扣几个点（几分钱）。最后会显示“通过”“没通过”或“无法判断”。程序代码是公开的，可以先打开看看它做了什么；也可以拿去测别的中转站，把地址和 Key 换掉就行。</p>
+  </section>
+
+  <section class="card terms">
+    <h2>方法三：Token 数对得上</h2>
+    <p>官方的计数接口会算出一段内容有多少 Token。用它数一下，再把同样的内容真正发一次，用量明细里的“输入”应该和计数结果一致或只差一点点。换成别的模型，分词方式不同，数字会明显对不上。</p>
+    <pre><code>curl <span class="site">https://chat.zmindai.com</span>/v1/messages/count_tokens \
+  -H "x-api-key: 你的API-Key" -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"你好，请介绍一下你自己"}]}'</code></pre>
+    <p class="note">计数接口不扣点。系统提示、工具定义也算输入；用了缓存时，输入会拆成“缓存读取 / 写入”两部分，加起来再对照。用量数字也是中转站返回的，这个方法只能作参考。</p>
+  </section>
+
+  <section class="card terms" id="limits">
+    <h2>这些方法能说明什么、不能说明什么</h2>
+    <p><b>能说明的：</b>签名测试通过（改过的签名被拒绝，报错和官方一致），说明这次请求背后很可能是 Anthropic 的官方接口，中途没有换成别家的模型。</p>
+    <p><b>不能说明的：</b></p>
+    <ul>
+      <li><b>看不出具体型号。</b>签名和 Token 数只能说明背后是 Claude，分不出是 Opus 还是 Sonnet（同一代模型的分词方式一样）。</li>
+      <li><b>抓不出号池。</b>拿订阅账号转成 API 卖的，背后也是真 Claude，测试照样通过；合不合规，这些测试管不了。</li>
+      <li><b>可以被专门针对。</b>中转站可以只把像测试的请求转给官方，其余的照样掺假；也可以记住自己发出去的假签名，碰到改过的就模仿官方报错。你手里没有 Anthropic 的密钥，所以从你这边做的任何测试都只能算<b>抽查</b>，不能算证明。</li>
+    </ul>
+    <p><b>怎么测更有用：</b>别只在刚充值时测，隔一段时间再测；在正常聊天的中途测；几种方法一起看。</p>
+    <p class="note">正因为技术上只能抽查，我们才加了<a href="#refund">上面的全额退款承诺</a>：技术手段提高掺假的成本，承诺给你追责的依据。</p>
+  </section>
+
+  <section class="card terms">
+    <h2>只在网页上用？</h2>
+    <ul>
+      <li>看“我的 → 用量明细”：每条都有模型名和官方编号。</li>
+      <li>选了“自动选模型”时，每条回答都会写明实际用的是哪个模型。</li>
+      <li>只有你自己点了“用 GPT / Gemini 重新回答”，才会换模型。</li>
+    </ul>
+    <p>你的数据我们存什么、不存什么，见<a href="/data.html">《数据说明》</a>。</p>
+  </section>
+
+  <footer>测试结果有疑问，请把记录发给网站客服。</footer>
+<script>
+  // show this site's address in the examples
+  (function () {
+    var nodes = document.querySelectorAll(".site");
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = location.origin;
+  })();
+</script>
+</div>
+</body>
+</html>

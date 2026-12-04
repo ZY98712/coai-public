@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="zmindai 隐私政策：收集哪些信息、你的内容会发给哪些 AI 服务商（境外）、保存多久、怎么删除。">
+<title>隐私政策 · zmindai</title>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Same look as pricing.html: one centred column, system fonts only (web
+     fonts from abroad load slowly in China). */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --good: hsl(173 78% 25%);
+    --bad: #8a5a00;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+  }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .point { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .point h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .point h3 .no {
+    display: inline-flex; width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .point p { margin: 0; font-size: 14px; color: var(--muted); }
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  td.item { font-weight: 600; white-space: nowrap; }
+  td.them { color: var(--bad); }
+  td.us { color: var(--good); font-weight: 600; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .honest { padding: 14px 16px; font-size: 14px; }
+  .honest b { color: var(--fg); }
+  footer { font-size: 12.5px; color: var(--muted); }
+  /* Phones: table rows become small cards with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.item { margin-bottom: 4px; white-space: normal; }
+  }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+  .terms { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .terms h2 { font-size: 18px; }
+  .terms ol, .terms ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+  .terms p { margin: 0; }
+  .terms .strong { color: var(--fg); font-weight: 600; }
+  .warn { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html">价格表</a>
+      <a href="/why.html">为什么选我们</a>
+      <a href="/download.html">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>隐私政策</h1>
+    <p class="lede">这页说明本站收集哪些信息、你发送的内容会交给谁处理、保存多久，以及你怎么查看和删除。最重要的一点：<b>你发给 AI 的内容，会传到中国境外的 AI 服务商处理。</b>请不要发送身份证号、银行卡号、密码、病历等敏感信息。</p>
+    <p class="note">最近更新：2026-11-29（版本 2026-11-21）。本次更新：记录注册来源（从哪个推广链接或网站来的），只用来统计推广效果，见第三节；不需要重新确认。</p>
+  </header>
+
+  <section class="card terms warn">
+    <h2>一、你的内容会发到境外</h2>
+    <p>本站本身不训练、也不运行 AI 模型。你在网页、App 或用 API Key 发送的内容，由下面这些境外公司的模型处理：</p>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>服务商</th><th>所在地</th><th>用来做什么</th></tr></thead>
+        <tbody>
+          <tr><td class="item">OpenAI</td><td data-label="所在地"><span>美国</span></td><td data-label="用途"><span>GPT 对话、画图、语音识别和朗读、实时语音通话；每条消息发送前的内容安全检查；记忆和知识库的检索</span></td></tr>
+          <tr><td class="item">Anthropic</td><td data-label="所在地"><span>美国</span></td><td data-label="用途"><span>Claude 对话</span></td></tr>
+          <tr><td class="item">Google</td><td data-label="所在地"><span>美国</span></td><td data-label="用途"><span>Gemini 对话；Claude 的备用线路（Google Cloud Vertex AI）</span></td></tr>
+          <tr><td class="item">Amazon（AWS）</td><td data-label="所在地"><span>美国</span></td><td data-label="用途"><span>Claude 的备用线路（Amazon Bedrock）</span></td></tr>
+          <tr><td class="item">xAI</td><td data-label="所在地"><span>美国</span></td><td data-label="用途"><span>Grok 对话、视频生成</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><b>发过去的是：</b>你这次发送的文字、上传的文件和图片、语音，以及为了让模型理解上下文而一起发送的前面的聊天记录、记忆和知识库片段。只发给你选择的那个模型的服务商；内容安全检查发给 OpenAI。</li>
+      <li><b>Claude 的备用线路：</b>Claude 官方（Anthropic）出故障时，你的 Claude 请求可能自动改由 Amazon Bedrock 或 Google Cloud Vertex AI 上运行的同一个 Claude 模型回答，价格不变。发过去的内容和上面一样。不想这样，可以在“我的账户 → 备用线路”关闭，关闭后官方出故障时会直接提示失败。</li>
+      <li><b>不会发过去的是：</b>你的用户名、邮箱、密码和支付信息。请求以本站的名义发出，服务商不知道是哪位用户发的。</li>
+      <li><b>服务商怎么处理：</b>按这些服务商公开的 API 条款，通过 API 发送的内容默认不会被用来训练模型；为了防止滥用，可能保存一段时间（通常约 30 天）后删除，涉及违规或法律要求时可能保存更久。具体以各服务商的官方政策为准：<a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">OpenAI</a>、<a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Anthropic</a>、<a href="https://ai.google.dev/gemini-api/docs/logs-policy" target="_blank" rel="noopener">Google</a>、<a href="https://docs.x.ai/docs/resources/faq-api/security" target="_blank" rel="noopener">xAI</a>、<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html" target="_blank" rel="noopener">Amazon Bedrock</a>、<a href="https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance" target="_blank" rel="noopener">Vertex AI</a>。</li>
+      <li>开启联网搜索时，搜索关键词会发给搜索引擎。网站的访问会经过 Cloudflare（美国）的加速和防护网络。</li>
+      <li class="strong">注册时需要你单独勾选同意以上境外传输。不同意的话无法使用本站，因为所有模型都在境外。</li>
+    </ul>
+  </section>
+
+  <section class="card terms warn">
+    <h2>二、请不要发送敏感信息</h2>
+    <ul>
+      <li>请不要在消息、文件和图片里发送身份证号、银行卡号、密码、验证码、病历、他人的手机号和住址等敏感个人信息。确实需要时，先把关键部分打码。</li>
+      <li>网页和 App 在你发送前会自动检查消息里是否有疑似身份证号、手机号、银行卡号，有的话会先提醒你确认。这个提醒可以在“设置”里关闭（默认开启）。用 API Key 调用时不会提醒。</li>
+      <li>不满 14 周岁请不要注册；未满 18 周岁请在监护人同意下使用。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>三、我们收集哪些信息</h2>
+    <ul>
+      <li><b>账号信息：</b>用户名、邮箱（用于登录、验证码和找回密码）、密码（只保存加密后的值，我们看不到原文）。</li>
+      <li><b>你的对话和资料：</b>聊天记录、上传的文件和图片、生成的图片和视频、记忆、知识库、预设和分享链接，用来在不同设备上显示你的对话、提供记忆和知识库功能。</li>
+      <li><b>用量记录：</b>每次请求的时间、模型、Token 数、扣了多少点，以及服务商返回的编号和模型名，用来计费、查账和让你核对是不是官方模型。<b>用 API Key 调用时不保存请求和回答的内容。</b></li>
+      <li><b>注册来源：</b>注册时记下你是通过哪个推广链接来的（链接里的渠道标记，例如 ?from=zhihu），或者从哪个网站点过来的（只记网站域名），用来统计各个推广渠道的效果。注销账号时一并删除。</li>
+      <li><b>充值记录：</b>订单号、金额、时间、支付方式。付款由微信支付、支付宝或虎皮椒完成，我们拿不到你的银行卡号或支付账户。</li>
+      <li><b>安全信息：</b>访问时的 IP 地址和浏览器信息，用来防止盗号、刷号和滥用（例如同一网络注册的账号数、同一把 Key 的使用地点）；被内容安全检查拦下的消息（开头 300 字和原因）。</li>
+      <li><b>浏览器里的数据：</b>登录凭证、界面设置等保存在你自己的浏览器或 App 里，不用于广告追踪。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>四、保存多久</h2>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>信息</th><th>保存期限</th></tr></thead>
+        <tbody>
+          <tr><td class="item">账号信息</td><td data-label="保存期限"><span>账号存在期间；注销后删除用户名和邮箱</span></td></tr>
+          <tr><td class="item">对话、文件、图片、视频</td><td data-label="保存期限"><span>直到你删除这个对话，或注销账号</span></td></tr>
+          <tr><td class="item">记忆、知识库、预设</td><td data-label="保存期限"><span>直到你删除，或注销账号</span></td></tr>
+          <tr><td class="item">用量记录</td><td data-label="保存期限"><span>90 天</span></td></tr>
+          <tr><td class="item">被拦截的消息</td><td data-label="保存期限"><span>180 天（用于处理违规，注销后也保存到期）</span></td></tr>
+          <tr><td class="item">服务日志（含 IP）</td><td data-label="保存期限"><span>约 3 周</span></td></tr>
+          <tr><td class="item">充值订单、邀请返利记录</td><td data-label="保存期限"><span>按财务和税务要求保存</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card terms">
+    <h2>五、你可以做什么</h2>
+    <ul>
+      <li><b>查看和删除：</b>对话可以随时删除（侧边栏），也可以在“我的账户 → 对话数据”一键清空，或设置多少天没聊就自动删除；不想保存的对话可以用“无痕对话”（不保存到服务器，也不使用记忆）；记忆和知识库在“设置”和“我的知识库”里查看、修改、删除；记忆功能可以关闭。</li>
+      <li><b>注销账号：</b>在“我的账户”页最下方自助注销。注销后对话、记忆、知识库、API Key 立即删除，账号不能再登录，<b>剩余点数和邀请返利余额作废</b>；需要退款请在注销前联系客服。</li>
+      <li><b>撤回同意：</b>你可以随时停止使用或注销账号。撤回同意不影响撤回前已经进行的处理。</li>
+      <li>对个人信息的处理有疑问、要求更正或复制，请联系网站客服。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>六、谁能看到你的信息</h2>
+    <ul>
+      <li>除了上面列出的 AI 服务商和支付机构，我们不会出售或向其他人提供你的个人信息，法律要求或为了处理违法违规的情况除外。</li>
+      <li>网站管理员为了处理扣费问题和违规，可以查看账号的用量记录和被拦截的消息。</li>
+      <li>你主动创建的分享链接，拿到链接的人都能看到这个对话。</li>
+      <li>每类数据存不存、存多久的大白话版本，见<a href="/data.html">《数据说明》</a>。</li>
+    </ul>
+  </section>
+
+  <section class="card terms">
+    <h2>七、政策的更新</h2>
+    <p>我们可能会更新本政策，更新后会修改上面的日期和版本。涉及你的权利的重要变化，会在你下次打开网站时请你重新确认。另见<a href="/terms.html">《用户协议》</a>。</p>
+  </section>
+
+  <footer>有疑问请联系网站客服。</footer>
+</div>
+</body>
+</html>

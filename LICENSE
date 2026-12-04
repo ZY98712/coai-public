@@ -1,0 +1,35 @@
+# License / 许可
+
+[English](#english) | [中文](#中文)
+
+## English
+
+This repository contains two kinds of code.
+
+1. **The original CoAI code.** Code from the open-source project [CoAI](https://github.com/coaidev/coai), as of its commit [`3048a49`](https://github.com/coaidev/coai/commit/3048a493eedcfe75de4d59afd5139847ad3195ed) (2026-03-12), is under the Apache License 2.0; see [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0). It is also available from the CoAI repository.
+
+2. **Everything else: read only.** All changes and additions made for chat.zmindai.com, that is, everything in this repository that differs from the CoAI code above.
+
+   Copyright © 2026 ZY98712, owner of chat.zmindai.com. All rights reserved.
+
+   You may read this code. You may not copy, modify, deploy, distribute or otherwise use it, in whole or in part, commercially or not, without written permission from the owner. GitHub's Terms of Service let GitHub users view and fork public repositories on GitHub; that grants no other rights.
+
+To tell which is which, compare a file with CoAI commit `3048a49`: what is the same is Apache-2.0; what was added or changed is read only.
+
+To ask for permission, contact support on chat.zmindai.com.
+
+## 中文
+
+本仓库的代码分两部分：
+
+1. **原项目 CoAI 的代码**：开源项目 [CoAI](https://github.com/coaidev/coai) 截至提交 [`3048a49`](https://github.com/coaidev/coai/commit/3048a493eedcfe75de4d59afd5139847ad3195ed)（2026-03-12）的代码，适用 Apache License 2.0，见 [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0)。这部分也可以从 CoAI 的仓库获取。
+
+2. **其余全部：只能阅读**。为 chat.zmindai.com 所做的全部修改和新增，也就是本仓库中和上面 CoAI 代码不同的所有内容。
+
+   版权所有 © 2026 ZY98712（chat.zmindai.com 站长），保留所有权利。
+
+   可以阅读；未经站长书面许可，不得复制、修改、部署、分发或以其他方式使用其全部或部分，无论是否商用。GitHub 的服务条款允许 GitHub 用户在 GitHub 上查看和复刻（fork）公开仓库，但这不授予任何其他权利。
+
+想知道某段代码属于哪部分：和 CoAI 的提交 `3048a49` 对比，相同的是 Apache-2.0，新增或改动的只能阅读。
+
+需要授权请在 chat.zmindai.com 联系客服。

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="下载 zmindai 的 Windows 和安卓 App：和网页同一个账号、同一份点数，打开就能用，不用配置。">
+<title>下载 App</title>
+<script>
+  // Where the visitor came from (19.103), kept like the website does: a
+  // link's ?from= tag, or the site that sent them; sent when they register.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), key = "visit_source", now = Date.now();
+      var from = (p.get("from") || p.get("utm_source") || "").trim().slice(0, 64), ref = "", old = null;
+      try { old = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (old && now - (old.at || 0) > 30 * 864e5) old = null;
+      try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host && r.host !== location.host) ref = r.host.slice(0, 80); } catch (e) {}
+      var landing = location.pathname.slice(0, 120);
+      if (from) localStorage.setItem(key, JSON.stringify({ from: from, ref: ref, landing: landing, at: now }));
+      else if (ref && !old) localStorage.setItem(key, JSON.stringify({ from: "", ref: ref, landing: landing, at: now }));
+    } catch (e) {}
+  })();
+</script>
+<script>
+  // Same light / dark choice as the website ("theme" in localStorage: light,
+  // dark or system; the website starts dark when nothing is saved).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Same look as pricing.html: one centred column, system fonts only (web
+     fonts from abroad load slowly in China). */
+  :root {
+    --bg: hsl(45 20% 96.5%);
+    --surface: #ffffff;
+    --fg: hsl(150 5% 12%);
+    --muted: hsl(150 3% 40%);
+    --line: hsl(43 15% 86%);
+    --accent: hsl(173 78% 25%);
+    --accent-soft: hsl(173 35% 92%);
+    --good: hsl(173 78% 25%);
+    --bad: #8a5a00;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+      --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+      --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: hsl(160 13% 6%); --surface: hsl(170 13% 9%); --fg: hsl(158 15% 91%); --muted: hsl(163 6% 60%);
+    --line: hsl(165 11% 16%); --accent: hsl(171 49% 54%); --accent-soft: hsl(171 35% 14%);
+    --good: hsl(171 49% 54%); --bad: #f0c36b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0; }
+  .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+  }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  h2 { font-size: 21px; margin: 0; line-height: 1.3; }
+  h2 small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .point { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .point h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .point h3 .no {
+    display: inline-flex; width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .point p { margin: 0; font-size: 14px; color: var(--muted); }
+  .table-box { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  td.item { font-weight: 600; white-space: nowrap; }
+  td.them { color: var(--bad); }
+  td.us { color: var(--good); font-weight: 600; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .honest { padding: 14px 16px; font-size: 14px; }
+  .honest b { color: var(--fg); }
+  footer { font-size: 12.5px; color: var(--muted); }
+  /* Phones: table rows become small cards with labelled lines. */
+  @media (max-width: 640px) {
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 2px 0; }
+    table.stack td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+    table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 400; flex-shrink: 0; }
+    table.stack td[data-label] > span { text-align: right; }
+    table.stack td.item { margin-bottom: 4px; white-space: normal; }
+  }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .app { padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .app.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .app h3 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .app .meta { margin: 0; font-size: 13px; color: var(--muted); }
+  .app ol { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .app ol b { color: var(--fg); }
+  .app .btn { align-self: flex-start; }
+  .warn { padding: 12px 16px; font-size: 14px; border-color: var(--bad); color: var(--fg); display: none; }
+  .warn.show { display: block; }
+  .faq { padding: 4px 16px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  code { font-size: 12px; word-break: break-all; }
+
+  /* Top bar shared by pricing.html, why.html and download.html: the site's
+     logo, its main pages, a way in and the light / dark switch. */
+  :root { --hover: hsl(43 14% 90%); }
+  :root[data-theme="dark"] { --hover: hsl(170 12% 13%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hover: hsl(170 12% 13%); } }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; height: 54px;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .topnav { display: flex; gap: 2px; min-width: 0; }
+  .topnav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+  .topnav a:hover { background: var(--hover); color: var(--fg); }
+  .topnav a[aria-current="page"] { background: var(--hover); color: var(--fg); font-weight: 600; }
+  .topbar .grow { flex: 1; }
+  .enter { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--surface); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .theme-btn {
+    width: 34px; height: 34px; margin-left: 6px; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .enter:focus-visible, .theme-btn:focus-visible, .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) { .topnav { display: none; } }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="网站导航">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="">zmindai</a>
+    <div class="topnav">
+      <a href="/">开始对话</a>
+      <a href="/model">探索模型</a>
+      <a href="/pricing.html">价格表</a>
+      <a href="/why.html">为什么选我们</a>
+      <a href="/download.html" aria-current="page">下载 App</a>
+    </div>
+    <span class="grow"></span>
+    <a class="enter" href="/">进入网站</a>
+    <button class="theme-btn" type="button" id="theme-btn"></button>
+  </div>
+</nav>
+<script>
+  // light / dark / follow the system, in the same order as the website's button
+  (function () {
+    var icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    var names = { light: "浅色", dark: "深色", system: "跟随系统" };
+    var btn = document.getElementById("theme-btn");
+    function current() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
+    function show(t) {
+      btn.innerHTML = icons[t] || icons.dark;
+      btn.title = "外观：" + (names[t] || names.dark) + "（点击切换）";
+      btn.setAttribute("aria-label", btn.title);
+    }
+    function apply(t) {
+      var root = document.documentElement;
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show(t);
+    }
+    btn.addEventListener("click", function () {
+      var t = current();
+      apply(t === "system" ? "dark" : t === "dark" ? "light" : "system");
+    });
+    show(current());
+  })();
+</script>
+<div class="wrap">
+  <header>
+    <h1>下载 App</h1>
+    <p class="lede">和网页是同一个账号、同一份点数，打开登录就能用，不用 API Key，也不用任何配置。网站更新后 App 里自动就是新版。</p>
+    <div class="actions">
+      <a class="btn ghost" href="/">回到网站</a>
+      <a class="btn ghost" href="/pricing.html">看价格表</a>
+    </div>
+  </header>
+
+  <div class="card warn" id="wechat">在微信里不能下载安装包：请点右上角的 <b>···</b>，选 <b>在浏览器打开</b>，再点下载。</div>
+
+  <section aria-labelledby="apps-title">
+    <h2 id="apps-title">选你的设备<small>已为你标出当前设备</small></h2>
+    <div class="apps">
+      <div class="card app" id="app-windows">
+        <h3>Windows 电脑 <span class="tag">2.4 MB</span></h3>
+        <p class="meta">Windows 10 / 11，64 位 · 版本 1.0.1</p>
+        <a class="btn" href="/download/CoAI_1.0.1_x64-setup.exe" download>下载 Windows 版</a>
+        <ol>
+          <li>双击下载的安装包。</li>
+          <li>如果提示 <b>“Windows 已保护你的电脑”</b>，点 <b>更多信息 → 仍要运行</b>（我们没有购买代码签名证书，所以 Windows 会提醒一次）。</li>
+          <li>安装时可以自己选要不要在开始菜单、桌面放 CoAI 图标（在开始菜单那一步选了不要，最后一步的桌面图标也默认不勾）。第一次打开如果电脑缺少 WebView2 组件，会自动下载（Windows 11 自带）。</li>
+        </ol>
+      </div>
+      <div class="card app" id="app-android">
+        <h3>安卓手机 <span class="tag">0.15 MB</span></h3>
+        <p class="meta">Android 7 及以上 · 版本 1.0.2</p>
+        <a class="btn" href="/download/CoAI_1.0.2.apk" download>下载安卓版</a>
+        <ol>
+          <li>点下载，完成后点通知栏里的文件安装。</li>
+          <li>如果提示 <b>“禁止安装未知来源应用”</b>，按提示去设置里允许这一次。</li>
+          <li>第一次用语音输入时，会问麦克风权限，点 <b>允许</b>。点输入框左边的 ＋ →「拍照」会直接打开相机；回答下面的「朗读」用手机自带的声音。</li>
+          <li>以后有新版本，直接下载覆盖安装，登录状态和聊天记录都在。</li>
+        </ol>
+      </div>
+      <div class="card app" id="app-ios">
+        <h3>iPhone / iPad</h3>
+        <p class="meta">不用下载，添加到主屏幕即可</p>
+        <ol>
+          <li>用 <b>Safari</b> 打开 chat.zmindai.com。</li>
+          <li>点底部的 <b>分享</b> 按钮（方框加向上箭头）。</li>
+          <li>选 <b>添加到主屏幕</b>，桌面就有 CoAI 图标，打开是全屏的，用起来和 App 一样。</li>
+        </ol>
+      </div>
+      <div class="card app" id="app-mac">
+        <h3>苹果电脑（Mac）</h3>
+        <p class="meta">不用下载，添加到程序坞即可</p>
+        <ol>
+          <li>用 <b>Safari</b> 打开 chat.zmindai.com，菜单 <b>文件 → 添加到程序坞</b>。</li>
+          <li>或用 <b>Chrome / Edge</b> 打开，地址栏右边点 <b>安装</b> 图标。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">常见问题</h2>
+    <div class="card faq">
+      <details>
+        <summary>App 和网页有什么区别？</summary>
+        <p>功能完全一样：App 就是一个打开 chat.zmindai.com 的独立窗口，账号、点数、聊天记录、知识库都和网页通用。好处是桌面或手机上有个图标，点开就用，不会混在浏览器标签里。</p>
+      </details>
+      <details>
+        <summary>安全吗？为什么会有安全提示？</summary>
+        <p>App 只打开本站，不读取通讯录、短信或其他文件；安卓版只在你用语音输入时请求麦克风、保存文件时使用存储。提示是因为我们没有购买代码签名证书，Windows 和安卓对没有签名证书的安装包都会提醒一次。</p>
+      </details>
+      <details>
+        <summary>要不要更新？</summary>
+        <p>网站的新功能会自动出现在 App 里，一般不用更新。只有 App 本身加了新能力时（比如安卓 1.0.1 加了麦克风，1.0.2 加了拍照和朗读），才需要下载新版覆盖安装。</p>
+      </details>
+      <details>
+        <summary>想接 Cherry Studio、Claude Code 等软件？</summary>
+        <p>那是另一种用法：在网站的 <a href="/key">API</a> 页创建 API Key，按页面上的「一键接入向导」填写即可。</p>
+      </details>
+      <details>
+        <summary>校验文件（可选）</summary>
+        <p>Windows 版 SHA-256：<code>75422851b88fd27d0032b94161d8da2824906cbe0d9032bcb7f557934771418e</code><br>安卓版 SHA-256：<code>93263406c6820ff9540a3fc5263253ff4363a10c2435d81be4d01985ca66afbd</code></p>
+      </details>
+    </div>
+  </section>
+
+  <footer>有问题可以在网站里联系我们。</footer>
+</div>
+<script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var id = /MicroMessenger/i.test(ua) ? "app-android" : null;
+    if (/MicroMessenger/i.test(ua)) document.getElementById("wechat").classList.add("show");
+    if (/Android/i.test(ua)) id = "app-android";
+    else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) id = "app-ios";
+    else if (/Windows/i.test(ua)) id = "app-windows";
+    else if (/Macintosh/i.test(ua)) id = "app-mac";
+    if (!id) return;
+    var el = document.getElementById(id);
+    el.classList.add("mine");
+    el.querySelector("h3").insertAdjacentHTML("beforeend", '<span class="tag">你的设备</span>');
+    el.parentNode.insertBefore(el, el.parentNode.firstChild);
+  })();
+</script>
+</body>
+</html>

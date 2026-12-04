@@ -1,0 +1,250 @@
+package utils
+
+import (
+	"bufio"
+	"bytes"
+	"chat/globals"
+	"context"
+	"fmt"
+	"io"
+	"net/http"
+	"runtime/debug"
+	"strings"
+)
+
+type EventScannerProps struct {
+	// Ctx, when set, aborts the request (and the reading of the answer)
+	// when it is cancelled.
+	Ctx      context.Context
+	Method   string
+	Uri      string
+	Headers  map[string]string
+	Body     interface{}
+	Callback func(string) error
+	FullSSE  bool
+}
+
+type EventScannerError struct {
+	Error error
+	Body  string
+}
+
+func getErrorBody(resp *http.Response) string {
+	if resp == nil {
+		return ""
+	}
+
+	if content, err := io.ReadAll(resp.Body); err == nil {
+		return string(content)
+	}
+
+	return ""
+}
+
+func EventScanner(props *EventScannerProps, config ...globals.ProxyConfig) (result *EventScannerError) {
+	// panic recovery
+	defer func() {
+		if r := recover(); r != nil {
+			result = &EventScannerError{Error: fmt.Errorf("event scanner panic: %v", r)}
+			stack := debug.Stack()
+			globals.Warn(fmt.Sprintf("event source panic: %s (uri: %s, method: %s)\n%s", r, LogSafeURI(props.Uri), props.Method, stack))
+		}
+	}()
+
+	if globals.DebugMode {
+		globals.Debug(fmt.Sprintf("[sse] event source: %s %s\nheaders: %v\nbody: %v", props.Method, LogSafeURI(props.Uri), LogSafeHeaders(props.Headers), Marshal(props.Body)))
+	}
+
+	client := newClient(config)
+	ctx := props.Ctx
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	req, err := http.NewRequestWithContext(ctx, props.Method, props.Uri, ConvertBody(props.Body))
+	if err != nil {
+		if globals.DebugMode {
+			globals.Debug(fmt.Sprintf("[sse] failed to create request: %s", err))
+		}
+
+		return &EventScannerError{Error: err}
+	}
+
+	fillHeaders(req, props.Headers)
+
+	resp, err := client.Do(req)
+	if err != nil {
+		if globals.DebugMode {
+			globals.Debug(fmt.Sprintf("[sse] failed to send request: %s", err))
+		}
+
+		return &EventScannerError{Error: err}
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		// for error response
+		body := getErrorBody(resp)
+		if globals.DebugMode {
+			globals.Debug(fmt.Sprintf("[sse] request failed with status: %s\nresponse: %s", resp.Status, body))
+		}
+
+		if LooksLikeHTML(body) {
+			// a gateway error page: a short message instead of the HTML
+			globals.Warn(fmt.Sprintf("[sse] upstream answered %d with a web page (%s)", resp.StatusCode, LogSafeURI(props.Uri)))
+			body = UpstreamHTMLErrorBody(resp.StatusCode, body)
+		}
+
+		return &EventScannerError{
+			Error: fmt.Errorf("request failed with status code: %d", resp.StatusCode),
+			Body:  body,
+		}
+	}
+
+	if props.FullSSE {
+		return processFullSSE(resp.Body, props.Callback)
+	}
+
+	return processLegacySSE(resp.Body, props.Callback)
+}
+
+// maxSSELine: the longest event line accepted. The default (64KB) cut off
+// streams carrying pictures in base64 or long tool arguments.
+const maxSSELine = 64 << 20
+
+func processFullSSE(body io.ReadCloser, callback func(string) error) *EventScannerError {
+	scanner := bufio.NewScanner(body)
+	scanner.Buffer(make([]byte, 64*1024), maxSSELine)
+	var eventType, eventData string
+	var buffer strings.Builder
+
+	for scanner.Scan() {
+		line := scanner.Text()
+
+		if len(strings.TrimSpace(line)) == 0 {
+			if eventData != "" {
+				if eventType != "" {
+					buffer.WriteString("event: ")
+					buffer.WriteString(eventType)
+					buffer.WriteString("\n")
+				}
+				buffer.WriteString("data: ")
+				buffer.WriteString(eventData)
+
+				eventStr := buffer.String()
+				if globals.DebugMode {
+					globals.Debug(fmt.Sprintf("[sse-full] event: %s", eventStr))
+				}
+
+				if err := callback(eventStr); err != nil {
+					closeErr := body.Close()
+					if closeErr != nil {
+						globals.Debug(fmt.Sprintf("[sse] event source close error: %s", closeErr.Error()))
+					}
+					return &EventScannerError{Error: err}
+				}
+
+				eventType = ""
+				eventData = ""
+				buffer.Reset()
+			}
+			continue
+		}
+
+		if strings.HasPrefix(line, "event:") {
+			eventType = strings.TrimSpace(strings.TrimPrefix(line, "event:"))
+			continue
+		}
+
+		if strings.HasPrefix(line, "data:") {
+			eventData = strings.TrimSpace(strings.TrimPrefix(line, "data:"))
+
+			if eventData == "[DONE]" || strings.HasPrefix(eventData, "[DONE]") {
+				continue
+			}
+		}
+	}
+
+	if err := scanner.Err(); err != nil {
+		return &EventScannerError{Error: err}
+	}
+	if eventData != "" {
+		if eventType != "" {
+			buffer.WriteString("event: ")
+			buffer.WriteString(eventType)
+			buffer.WriteString("\n")
+		}
+		buffer.WriteString("data: ")
+		buffer.WriteString(eventData)
+
+		eventStr := buffer.String()
+		if globals.DebugMode {
+			globals.Debug(fmt.Sprintf("[sse-full] last event: %s", eventStr))
+		}
+
+		if err := callback(eventStr); err != nil {
+			return &EventScannerError{Error: err}
+		}
+	}
+
+	return nil
+}
+
+func processLegacySSE(body io.ReadCloser, callback func(string) error) *EventScannerError {
+	scanner := bufio.NewScanner(body)
+	scanner.Buffer(make([]byte, 64*1024), maxSSELine)
+	scanner.Split(func(data []byte, atEOF bool) (advance int, token []byte, err error) {
+		if atEOF && len(data) == 0 {
+			// when EOF and empty data
+			return 0, nil, nil
+		}
+
+		if idx := bytes.Index(data, []byte("\n")); idx >= 0 {
+			// when found new line
+			return idx + 1, data[:idx], nil
+		}
+
+		if atEOF {
+			// when EOF and no new line
+			return len(data), data, nil
+		}
+
+		// when need more data
+		return 0, nil, nil
+	})
+
+	for scanner.Scan() {
+		raw := scanner.Text()
+
+		if len(raw) <= 5 || !strings.HasPrefix(raw, "data:") {
+			// for only `data:` partial raw or unexpected chunk
+			continue
+		}
+
+		if globals.DebugMode {
+			globals.Debug(fmt.Sprintf("[sse] chunk: %s", raw))
+		}
+
+		chunk := strings.TrimSpace(strings.TrimPrefix(raw, "data:"))
+		if chunk == "[DONE]" || strings.HasPrefix(chunk, "[DONE]") {
+			// for done signal
+			continue
+		}
+
+		// callback chunk
+		if err := callback(chunk); err != nil {
+			// break connection on callback error
+			closeErr := body.Close()
+			if closeErr != nil {
+				globals.Debug(fmt.Sprintf("[sse] event source close error: %s", closeErr.Error()))
+			}
+
+			return &EventScannerError{Error: err}
+		}
+	}
+
+	if err := scanner.Err(); err != nil {
+		return &EventScannerError{Error: err}
+	}
+	return nil
+}
